@@ -12,6 +12,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0DBE76">
+<style id="iq-theme">
+html[data-iqt=dark]{background:#fff;filter:invert(1) hue-rotate(180deg)}
+html[data-iqt=dark] img,html[data-iqt=dark] video,html[data-iqt=dark] canvas,html[data-iqt=dark] iframe,html[data-iqt=dark] .iq-keep{filter:invert(1) hue-rotate(180deg)}
+html[data-iqz=s]{zoom:.92}html[data-iqz=l]{zoom:1.12}html[data-iqz=x]{zoom:1.25}
+@media print{html[data-iqt=dark]{filter:none!important;background:#fff!important}html[data-iqt=dark] img,html[data-iqt=dark] video,html[data-iqt=dark] canvas,html[data-iqt=dark] iframe{filter:none!important}html[data-iqz]{zoom:1!important}}
+</style>
+<script>try{var h=document.documentElement,t=localStorage.getItem('iq.theme')||'auto',z=localStorage.getItem('iq.size')||'m';if(t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))h.setAttribute('data-iqt','dark');h.setAttribute('data-iqz',z);}catch(e){}</script>
 <meta name="google" content="notranslate">
 <title>IQRA Quiz Studio</title>
 <meta name="description" content="Quiz Studio - make quizzes, share a private link, print papers and read results.">
@@ -100,12 +107,12 @@ function err(c,m){var e=new Error(m||c);e.code=c;return e;}
 function webUrl(){return WEB_URL||(native()?'':location.origin+location.pathname);}
 function rnd(){var a=new Uint8Array(16);(window.crypto||window.msCrypto).getRandomValues(a);return Array.prototype.map.call(a,function(x){return('0'+x.toString(16)).slice(-2);}).join('');}
 function el(tag,st,txt){var e=document.createElement(tag);if(st)e.setAttribute('style',st);if(txt!=null)e.textContent=txt;return e;}
-var BTN='font:600 15px system-ui,sans-serif;padding:11px 18px;border-radius:12px;border:1px solid #c9d0e6;background:#fff;color:#16204a;cursor:pointer;margin:6px 6px 0 0';
-var BTNP='font:700 15px system-ui,sans-serif;padding:11px 18px;border-radius:12px;border:0;background:#2338c9;color:#fff;cursor:pointer;margin:6px 6px 0 0';
+var BTN='font:600 15px var(--f,Hind Siliguri,system-ui),sans-serif;padding:11px 18px;border-radius:12px;border:1px solid #c9d0e6;background:#fff;color:#16204a;cursor:pointer;margin:6px 6px 0 0';
+var BTNP='font:700 15px var(--f,Hind Siliguri,system-ui),sans-serif;padding:11px 18px;border-radius:12px;border:0;background:#2338c9;color:#fff;cursor:pointer;margin:6px 6px 0 0';
 function sheet(title,text){
   var ov=el('div','position:fixed;inset:0;z-index:2147483647;background:rgba(10,16,40,.62);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,sans-serif');
   var c=el('div','background:#fff;color:#16204a;border-radius:18px;max-width:420px;width:100%;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)');
-  var h=el('div','font:800 19px system-ui,sans-serif;margin-bottom:8px',title),p=el('div','font:500 15px/1.5 system-ui,sans-serif;color:#33406b',text),row=el('div','margin-top:14px');
+  var h=el('div','font:800 19px var(--f,Hind Siliguri,system-ui),sans-serif;margin-bottom:8px',title),p=el('div','font:500 15px/1.5 system-ui,sans-serif;color:#33406b',text),row=el('div','margin-top:14px');
   c.append(h,p,row);ov.append(c);document.body.append(ov);
   return{row:row,text:function(t){p.textContent=t;},title:function(t){h.textContent=t;},close:function(){try{ov.remove();}catch(e){}},btn:function(label,fn,primary){var b=el('button',primary?BTNP:BTN,label);b.type='button';b.addEventListener('click',fn);row.append(b);return b;}};}
 
@@ -1513,7 +1520,7 @@ function ensureCodes(f,Qs){var used={};Qs.forEach(function(z){if(isCode(z.code))
 function qrFind(bits,codes){var b1=0,b2=0,best=null;codes.forEach(function(c){var sc=0;[String(c),'IQEX:'+c].forEach(function(pl){var Q=null;try{Q=qrMatrix(pl);}catch(e){}if(!Q||Q.n!==bits.length)return;var a=0,n=Q.n;for(var r=0;r<n;r++)for(var q=0;q<n;q++)if((Q.m[r][q]?1:0)===bits[r][q])a++;if(a/(n*n)>sc)sc=a/(n*n);});if(sc>b1){b2=b1;b1=sc;best=c;}else if(sc>b2)b2=sc;});return{code:best,s:b1,margin:b1-b2};}
 function blank(){return{id:rid(14),title:'Untitled quiz',desc:'',s:{tm:0,sq:false,so:false,res:'show',fl:'flow',an:true,ins:'',pass:50,cert:false,card:true,pm:false,neg:false,nv:0.25,gm:true,ac:{tab:false,fs:false,paste:false,shot:false,max:3}},q:[]};}
 function newQ(){return{id:rid(6),type:'mcq',text:'',opts:['Option 1','Option 2'],ans:[0],pts:1,req:true,ex:''};}
-function toast(m){var t=E('div',{style:'position:fixed;left:50%;bottom:'+(document.querySelector('.mk-dock')?'92':'26')+'px;transform:translateX(-50%);z-index:2147483600;background:#111A36;color:#fff;padding:10px 16px;border-radius:99px;font:600 13px system-ui;box-shadow:0 12px 30px -10px #000a;max-width:90vw;text-align:center'},m);document.body.append(t);setTimeout(function(){t.remove();},2600);}
+function toast(m){var t=E('div',{style:'position:fixed;left:50%;bottom:'+(document.querySelector('.mk-dock')?'92':'26')+'px;transform:translateX(-50%);z-index:2147483600;background:#111A36;color:#fff;padding:10px 16px;border-radius:99px;font:600 13px var(--f,Hind Siliguri,system-ui);box-shadow:0 12px 30px -10px #000a;max-width:90vw;text-align:center'},m);document.body.append(t);setTimeout(function(){t.remove();},2600);}
 function mergeDocs(list){var pages=[];list.forEach(function(d){pages=pages.concat(d.pages);});return{pages:pages,W:list[0].W,H:list[0].H,title:list[0].title,finish:function(){return this;}};}
 function qrDataUrl(url,size){var d=new Doc({size:[size,size],m:0,hdr:false,S:2});return d.qr(url,0,0,size)?d.cv.toDataURL('image/png'):null;}
 var CUREM='';
@@ -1538,7 +1545,7 @@ function studio(o){var SC=(o&&o.scan===true)?o:null;
   function head(t,sub,back){return E('div',{class:'qhead'},E('img',{src:(orgLogoNow()||'/icon-192.png'),alt:''}),E('div',null,E('h2',null,t),sub?E('div',{class:'qm'},sub):null),E('button',{class:'q-btn g',style:'margin:0',onclick:back||shut},back?'\u2039 Back':'Close'));}
   function sheet(title,sub){var shade=E('div',{class:'qshade',onclick:function(e){if(e.target===shade)shade.remove();}}),sh=E('div',{class:'qsheet qv'});sh.append(E('div',{class:'qhead'},E('div',null,E('h2',null,title),sub?E('div',{class:'qm'},sub):null),E('button',{class:'q-btn g',style:'margin:0',onclick:function(){shade.remove();}},'Close')));shade.append(sh);ov.append(shade);return{sh:sh,close:function(){shade.remove();}};}
   box.append(E('div',{class:'qm',style:'padding:30px 0;text-align:center'},'Loading\u2026'));
-  fb().then(function(f){return who(f).then(function(u){return u&&u.email?f:signIn(f).then(function(){return f;});});}).then(home).catch(fail);
+  fb().then(function(f){var dm=window.IQ_DMF&&window.IQ_DMF(f);if(dm)return dm;return who(f).then(function(u){return u&&u.email?f:signIn(f).then(function(){return f;});});}).then(home).catch(fail);
 
   var homeTab='quizzes';
   var IC={plus:'<path d="M12 5v14M5 12h14"/>',scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>',spark:'<path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',edit:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/>',print:'<path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7" rx="1"/><path d="M6 17H4a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/>',play:'<path d="M8 5l11 7-11 7z"/>',more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h7v-4"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3.2 3.2 0 0 1 0 6M21 20a6 6 0 0 0-3.5-5.4"/>',power:'<path d="M12 3v9M6.3 6.5a8 8 0 1 0 11.4 0"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'};
@@ -2301,7 +2308,7 @@ function E(t,a){var e=document.createElement(t),k,v,i;a=a||{};
 function rid(n){var s='';while(s.length<n)s+=Math.random().toString(36).slice(2);return s.slice(0,n);}
 function sum(a){return a.reduce(function(x,y){return x+(+y||0);},0);}
 function cut(s,n){s=String(s||'').trim();return s.length>n?s.slice(0,n-1)+'\u2026':s;}
-function toast(m){var t=E('div',{style:'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:2147483600;background:#111A36;color:#fff;padding:10px 16px;border-radius:99px;font:600 13px system-ui;box-shadow:0 12px 30px -10px #000a;max-width:90vw;text-align:center'},m);document.body.appendChild(t);setTimeout(function(){t.remove();},2800);}
+function toast(m){var t=E('div',{style:'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:2147483600;background:#111A36;color:#fff;padding:10px 16px;border-radius:99px;font:600 13px var(--f,Hind Siliguri,system-ui);box-shadow:0 12px 30px -10px #000a;max-width:90vw;text-align:center'},m);document.body.appendChild(t);setTimeout(function(){t.remove();},2800);}
 function nm(u){var n=(LANG==='en'?(u.nameEn||u.nameBn):(u.nameBn||u.nameEn))||u.name||'\u2014';return String(u.cls||'').trim().toLowerCase()==='cadet batch'?n+' (CDT)':n;}
 function avatar(u,sz){sz=sz||44;var s='width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz*.42)+'px';return u.photo?E('img',{class:'pt-av',src:u.photo,alt:'',style:s}):E('span',{class:'pt-av ph',style:s},(String(nm(u)).trim().charAt(0)||'?'));}
 function callName(u){u=u||{};var n=String(u.nick||'').trim();return n||String(nm(u)).trim().split(/\s+/)[0]||'';}
@@ -2337,7 +2344,7 @@ function loadSt(){var f=S.f;return f.fs.getDoc(f.fs.doc(f.db,'settings','marking
 
 /* ---------- welcome, role, registration, waiting ---------- */
 /* ===== premium icons ===== */
-var ICO={home:[158,'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],results:[38,'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3'],join:[200,'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'],profile:[262,'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'],exams:[222,'M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6'],marks:[18,'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4'],studio:[285,'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z'],approvals:[145,'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5'],students:[215,'M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5'],teachers:[330,'M3 4h18v12H3zM8 20h8M12 16v4M7 9h5M7 12h8'],settings:[225,'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4'],sview:[190,'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6'],notices:[48,'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4'],chat:[215,'M4 5h16v11H9l-5 4zM8 9.5h8M8 12.5h5'],compose:[10,'M3 11v3l12 5V6zM15 8h2a3 3 0 0 1 0 6h-2M6 14l1 5h3'],queries:[170,'M4 5h16v11H9l-5 4z'],update:[240,'M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14'],lang:[205,'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'],viewas:[275,'M8 8h12v12H8zM4 16V4h12'],inst:[250,'M4 21V5l8-2 8 2v16M9 9h2M13 9h2M9 13h2M13 13h2M10 21v-4h4v4'],fees:[150,'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l2-3h12M16 13.5h2'],progress:[165,'M3 17l6-6 4 4 8-8M15 7h6v6'],omrsol:[95,'M5 3h14v18H5zM9 8h.01M9 12h.01M9 16h.01M13 8h4M13 12h4M13 16h4'],mymats:[28,'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM19 19v2H6'],homework:[300,'M9 4h6v3H9zM7 5H5v16h14V5h-2M9 12h6M9 16h4'],upmats:[120,'M12 16V5M7.5 9.5 12 5l4.5 4.5M5 20h14'],mytch:[180,'M4 5h16v11H9l-5 4zM8 9h8M8 12h5'],attend:[155,'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4'],promote:[60,'M12 20V5M6 11l6-6 6 6M5 20h14'],hstud:[235,'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20a7 7 0 0 1 14 0M17 5a3 3 0 0 1 0 6M18 14a6 6 0 0 1 4 6'],tutorial:[45,'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z'],trends:[200,'M5 20V10M12 20V4M19 20v-7'],hdash:[255,'M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z'],isetup:[20,'M14.5 6a4 4 0 0 0-5 5L3 17.5 6.5 21l6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z'],prea:[135,'M3 6h18v12H3zM3 7l9 6 9-6'],chlog:[270,'M12 8v4l3 2M3 12a9 9 0 1 0 3-6.7M3 4v4h4'],auditlog:[330,'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3'],msettings:[100,'M3 8h18v8H3zM15 12a2 2 0 1 0 0 .01'],bday:[330,'M4 20h16v-7H4zM12 13V8M12 8c-1.5 0-2-1.5-1-3 1 1 2 1 1 3zM4 16c3 2 5-2 8 0s5-2 8 0'],errlog:[0,'M9 8a3 3 0 0 1 6 0v1H9zM7 11h10v4a5 5 0 0 1-10 0zM3 12h4M17 12h4M4 19l3-2M20 19l-3-2'],today:[48,'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2'],arrow:[0,'M5 12h14M13 6l6 6-6 6']},
+var ICO={home:[158,'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],results:[38,'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3'],join:[200,'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'],profile:[262,'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'],exams:[222,'M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6'],marks:[18,'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4'],studio:[285,'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z'],approvals:[145,'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5'],students:[215,'M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5'],teachers:[330,'M3 4h18v12H3zM8 20h8M12 16v4M7 9h5M7 12h8'],settings:[225,'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4'],sview:[190,'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6'],notices:[48,'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4'],chat:[215,'M4 5h16v11H9l-5 4zM8 9.5h8M8 12.5h5'],compose:[10,'M3 11v3l12 5V6zM15 8h2a3 3 0 0 1 0 6h-2M6 14l1 5h3'],queries:[170,'M4 5h16v11H9l-5 4z'],update:[240,'M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14'],theme:[45,'M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z'],risk:[8,'M12 3 2 20h20zM12 10v4M12 17.5h.01'],lang:[205,'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'],viewas:[275,'M8 8h12v12H8zM4 16V4h12'],inst:[250,'M4 21V5l8-2 8 2v16M9 9h2M13 9h2M9 13h2M13 13h2M10 21v-4h4v4'],fees:[150,'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l2-3h12M16 13.5h2'],progress:[165,'M3 17l6-6 4 4 8-8M15 7h6v6'],omrsol:[95,'M5 3h14v18H5zM9 8h.01M9 12h.01M9 16h.01M13 8h4M13 12h4M13 16h4'],mymats:[28,'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM19 19v2H6'],homework:[300,'M9 4h6v3H9zM7 5H5v16h14V5h-2M9 12h6M9 16h4'],upmats:[120,'M12 16V5M7.5 9.5 12 5l4.5 4.5M5 20h14'],mytch:[180,'M4 5h16v11H9l-5 4zM8 9h8M8 12h5'],attend:[155,'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4'],promote:[60,'M12 20V5M6 11l6-6 6 6M5 20h14'],hstud:[235,'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20a7 7 0 0 1 14 0M17 5a3 3 0 0 1 0 6M18 14a6 6 0 0 1 4 6'],tutorial:[45,'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z'],trends:[200,'M5 20V10M12 20V4M19 20v-7'],hdash:[255,'M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z'],isetup:[20,'M14.5 6a4 4 0 0 0-5 5L3 17.5 6.5 21l6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z'],prea:[135,'M3 6h18v12H3zM3 7l9 6 9-6'],chlog:[270,'M12 8v4l3 2M3 12a9 9 0 1 0 3-6.7M3 4v4h4'],auditlog:[330,'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3'],msettings:[100,'M3 8h18v8H3zM15 12a2 2 0 1 0 0 .01'],bday:[330,'M4 20h16v-7H4zM12 13V8M12 8c-1.5 0-2-1.5-1-3 1 1 2 1 1 3zM4 16c3 2 5-2 8 0s5-2 8 0'],errlog:[0,'M9 8a3 3 0 0 1 6 0v1H9zM7 11h10v4a5 5 0 0 1-10 0zM3 12h4M17 12h4M4 19l3-2M20 19l-3-2'],today:[48,'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2'],arrow:[0,'M5 12h14M13 6l6 6-6 6']},
 ICM={0x1F3E0:'home',0x1F3C6:'results',0x1F517:'join',0x1F464:'profile',0x1F4DD:'exams',0x270D:'marks',0x1F9E9:'studio',0x2705:'approvals',0x1F393:'students',0x1F469:'teachers',0x2699:'settings',0x1F440:'sview',0x1F514:'notices',0x1F4E2:'compose',0x1F4AC:'queries',0x2B07:'update',0x1F310:'lang'};
 function ic(k){var n=ICO[k]?k:(ICM[(k||'').codePointAt(0)]||'home'),d=ICO[n],s=document.createElement('span'),h=d[0];s.className='pt-ic'+(n==='arrow'?' pt-arr':'');s.style.cssText='--h:'+h;
   s.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+d[1]+'"/></svg>';return s;}
@@ -2475,7 +2482,7 @@ V.stufee=function(m){head(m,X('Student-wise monthly fee','শিক্ষার�
   m.appendChild(E('div',{class:'qm',style:'margin:4px 0 8px'},X('Set a fixed monthly fee for any student. Leave blank to use the class fee. Billing starts from the month the student joined.','যেকোনো শিক্ষার্থীর জন্য নির্দিষ্ট মাসিক ফি দিন। ফাঁকা রাখলে শ্রেণির ফি ধরা হবে। যে মাসে শিক্ষার্থী যুক্ত হয়েছে সেই মাস থেকে বিল শুরু হবে।')));m.appendChild(box);box.appendChild(loadMsg());
   instUsers('student').then(function(a){box.innerHTML='';a=sortPeople(a);if(!a.length){box.appendChild(empty(X('No approved student in this institution yet. Students must choose this institution in their profile.','এই প্রতিষ্ঠানে এখনো কোনো অনুমোদিত শিক্ষার্থী নেই। শিক্ষার্থীকে প্রোফাইলে এই প্রতিষ্ঠান নির্বাচন করতে হবে।')));return;}
     a.forEach(function(u,i){var inp=E('input',{class:'q-in',type:'number',min:0,value:u.mfee>0?u.mfee:'',placeholder:String(+(pl.tuition||{})[u.cls]||0),style:'width:110px;margin:0;flex:none'}),sv=E('button',{class:'q-btn',style:'margin:0',onclick:function(){var v=Math.max(0,+inp.value||0);sv.disabled=true;f.fs.updateDoc(f.fs.doc(f.db,'users',u.uid),{mfee:v}).then(function(){u.mfee=v;sv.disabled=false;toast(X('Saved','সংরক্ষিত'));},function(e){sv.disabled=false;toast(errMsg(e));});}},X('Save','সংরক্ষণ'));
-      box.appendChild(E('div',{class:'qt h'+(i%4)},E('div',{class:'qrow',style:'flex-wrap:nowrap;gap:8px'},E('div',{style:'flex:1;min-width:0'},E('b',null,nm(u)),E('div',{class:'qm'},clsLab((u.cls||'-'))+(u.roll?' · '+X('Roll ','রোল ')+u.roll:''))),inp,sv)));});},function(e){box.innerHTML='';box.appendChild(empty(errMsg(e)));});});};
+      box.appendChild(E('div',{class:'qt h'+(i%4)},E('div',{class:'qrow',style:'flex-wrap:nowrap;gap:8px'},E('div',{style:'flex:1;min-width:0'},E('b',null,nm(u)),E('div',{class:'qm'},clsLab((u.cls||'-'))+(u.roll?' · '+X('Roll ','রোল ')+bdg(u.roll):''))),inp,sv)));});},function(e){box.innerHTML='';box.appendChild(empty(errMsg(e)));});});};
 V.fees=function(m,p){head(m,X('Fees','ফি'),instName(curInst()));instPick(m,function(){var inst=curInst(),f=S.f;if(!inst){m.appendChild(empty(X('Institution not found.','প্রতিষ্ঠান পাওয়া যায়নি।')));return;}
   var pl=inst.plan||{},ym=(p&&p.ym)||today().slice(0,7),st='all',q='',box=E('div'),list=E('div'),chips=E('div',{class:'qrow',style:'gap:6px;margin:6px 0'});
   m.appendChild(E('div',{class:'qrow',style:'flex-wrap:nowrap'},E('input',{class:'q-in',type:'month',value:ym,style:'flex:1;margin:0',onchange:function(){if(this.value)go('fees',{ym:this.value});}}),(S.admin||S.head)?E('button',{class:'q-btn g',style:'margin:0',onclick:function(){go('feeplan');}},X('Fee setup','ফি সেটআপ')):null,(S.admin||S.head)?E('button',{class:'q-btn g',style:'margin:0',onclick:function(){go('stufee');}},X('Student-wise fee','ছাত্রভিত্তিক ফি')):null));
@@ -3004,7 +3011,7 @@ function bdBanner(u){return E('div',{class:'qt h3',style:'text-align:center'},E(
 V.bday=function(m){head(m,X('Birthdays','জন্মদিন'),S.head&&!S.admin?instName(curInst()):X('Students of all institutions','সব প্রতিষ্ঠানের শিক্ষার্থী'));var box=E('div');m.appendChild(box);box.appendChild(loadMsg());
   bdStudents().then(function(a){box.innerHTML='';var now=new Date(),t=mdOf(now),mo=t.slice(0,2),day=function(u){return +dobMD(u).slice(3);},td=a.filter(function(u){return dobMD(u)===t;}),up=[],i;
     for(i=1;i<=7;i++){var dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),k=mdOf(dt);a.forEach(function(u){if(dobMD(u)===k)up.push([u,dt]);});}
-    function card(u,dt,j){var c=E('div',{class:'qt h'+(j%4)},E('div',{class:'qrow2',style:'flex-wrap:nowrap'},E('div',{style:'min-width:0'},E('b',null,nm(u)),E('div',{class:'qm'},(u.cls?(isCarat(u.cls)?X('Cadet Batch','ক্যাডেট ব্যাচ'):clsLab(u.cls)):'')+(u.roll?' · '+X('Roll ','রোল ')+u.roll:'')+' · '+(dt?dt.toLocaleDateString(LANG==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short'}):ageTxt(u.dob)))),E('span',null,'🎂')),
+    function card(u,dt,j){var c=E('div',{class:'qt h'+(j%4)},E('div',{class:'qrow2',style:'flex-wrap:nowrap'},E('div',{style:'min-width:0'},E('b',null,nm(u)),E('div',{class:'qm'},(u.cls?(isCarat(u.cls)?X('Cadet Batch','ক্যাডেট ব্যাচ'):clsLab(u.cls)):'')+(u.roll?' · '+X('Roll ','রোল ')+bdg(u.roll):'')+' · '+(dt?dt.toLocaleDateString(LANG==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short'}):ageTxt(u.dob)))),E('span',null,'🎂')),
         E('button',{class:'q-btn',style:'margin-top:8px',onclick:function(){go('compose',{bday:u});}},X('Send a smart wish','শুভেচ্ছা পাঠান')));return c;}
     box.appendChild(E('div',{class:'qsec'},'🎉 '+X('Today','আজ')+' ('+td.length+')'));if(!td.length)box.appendChild(empty(X('No birthday today.','আজ কারও জন্মদিন নেই।')));else{td.forEach(function(u,j){box.appendChild(card(u,null,j));});box.appendChild(E('button',{class:'q-btn g',style:'margin-top:6px',onclick:function(){go('compose',{bday:td});}},X('Preview & send to all today','আজকের সবাইকে প্রিভিউ করে পাঠান')));}
     box.appendChild(E('div',{class:'qsec'},X('Next 7 days','আগামী ৭ দিন')+' ('+up.length+')'));if(!up.length)box.appendChild(empty(X('Nothing in the next 7 days.','আগামী ৭ দিনে কেউ নেই।')));up.forEach(function(p,j){box.appendChild(card(p[0],p[1],j));});
@@ -3131,8 +3138,8 @@ function drawSide(){var side=S.side;if(!side)return;side.innerHTML='';var act=PA
   if(isNat()||((S.admin||S.head)&&!S.va))side.appendChild(upTile());
   if(!isNat()&&canInstall())side.appendChild(E('button',{class:'pt-nav',onclick:function(){installApp();}},ic('update'),E('span',{style:'flex:1;text-align:left'},X('Install app','অ্যাপ ইনস্টল করুন'))));
   if(!isNat()&&pushReady()&&Notification.permission==='default'&&!pushDone())side.appendChild(E('button',{class:'pt-nav',onclick:function(){pushOn();}},ic('notices'),E('span',{style:'flex:1;text-align:left'},X('Turn on notifications','নোটিফিকেশন চালু করুন'))));
-  side.appendChild(E('button',{class:'pt-nav',onclick:function(){setLang(LANG==='en'?'bn':'en');}},ic('lang'),E('span',{style:'flex:1;text-align:left'},LANG==='en'?'\u09AC\u09BE\u0982\u09B2\u09BE':'English')));side.appendChild(E('div',{class:'pt-me'},E('div',{class:'qm',style:'word-break:break-all'},S.u.email),E('button',{class:'q-btn g',style:'margin:6px 0 0;width:100%',onclick:signOutAsk},X('Sign out','\u09B8\u09BE\u0987\u09A8 \u0986\u0989\u099F'))));}
-var APP_VERSION='2026.12.05-2';
+  side.appendChild(E('button',{class:'pt-nav',onclick:function(){if(window.IQ_APPEAR)IQ_APPEAR.open();}},ic('theme'),E('span',{style:'flex:1;text-align:left'},X('Appearance','চেহারা'))));side.appendChild(E('button',{class:'pt-nav',onclick:function(){setLang(LANG==='en'?'bn':'en');}},ic('lang'),E('span',{style:'flex:1;text-align:left'},LANG==='en'?'\u09AC\u09BE\u0982\u09B2\u09BE':'English')));side.appendChild(E('div',{class:'pt-me'},E('div',{class:'qm',style:'word-break:break-all'},S.u.email),E('button',{class:'q-btn g',style:'margin:6px 0 0;width:100%',onclick:signOutAsk},X('Sign out','\u09B8\u09BE\u0987\u09A8 \u0986\u0989\u099F'))));}
+var APP_VERSION='2026.12.05-5';
 /* ---- audit log: who changed what (fees, results, approvals, settings) ---- */
 function auditLog(act,target,tname,detail,instId){try{var f=S.f;if(!f||!S.u||S.va)return;var inst=instId!=null&&instId!==''?instId:((S.prof&&(S.prof.headOf||S.prof.instId))||'');f.fs.setDoc(f.fs.doc(f.db,'auditLog',rid(14)),{by:S.u.email||'',byName:S.admin?'Master Admin':nm(S.prof||{}),role:S.admin?'admin':(S.head?'head':(S.mode||'')),act:String(act),target:String(target||''),tname:String(tname||'').slice(0,80),detail:String(detail||'').slice(0,300),instId:inst,at:Date.now()}).catch(function(){});}catch(e){}}
 /* ---- client error log (master reads it in Master settings > Error log) ---- */
@@ -3247,7 +3254,7 @@ window.IQ_ADDLIST=function(kind,val){try{var k={exams:'examNames',subjects:'subj
 window.IQ_LISTS=function(){var t=(S&&S.st)||{};return {classes:t.classes||[],subjects:t.subjects||[],exams:t.examNames||[]};};
 var RCACHE=null;function dropRC(){RCACHE=null;}
 function loadResults(){var f=S.f;if(RCACHE&&Date.now()-RCACHE.t<20000&&RCACHE.u===(S.u&&S.u.uid))return Promise.resolve(RCACHE.a.slice());return f.fs.getDocs(f.fs.collection(f.db,'results')).then(function(s){var a=[];s.forEach(function(d){a.push(Object.assign({id:d.id},d.data()));});a.sort(function(x,y){return String(y.date||'').localeCompare(String(x.date||''))||(y.pubAt||0)-(x.pubAt||0);});RCACHE={t:Date.now(),u:S.u&&S.u.uid,a:a};return a.slice();});}
-function loadExams(){var f=S.f;return f.fs.getDocs(f.fs.collection(f.db,'exams')).then(function(s){var a=[];s.forEach(function(d){a.push(Object.assign({id:d.id},d.data()));});a.sort(function(x,y){return String(y.date||'').localeCompare(String(x.date||''))||(y.createdAt||0)-(x.createdAt||0);});return a;});}
+window.IQ_CLR=function(){RCACHE=null;};function loadExams(){var f=S.f;return f.fs.getDocs(f.fs.collection(f.db,'exams')).then(function(s){var a=[];s.forEach(function(d){a.push(Object.assign({id:d.id},d.data()));});a.sort(function(x,y){return String(y.date||'').localeCompare(String(x.date||''))||(y.createdAt||0)-(x.createdAt||0);});return a;});}
 function compute(ex,rows){var r0=compute0(ex,rows);r0.sig=resSigner();return r0;}
 function compute0(ex,rows){var subs=(ex.subjects||[]).map(function(s){return{id:s.id,name:s.name,parts:s.parts,max:sum(s.parts.map(function(p){return p.max;}))};}),out=[],mx=sum(subs.map(function(s){return s.max;}));
   rows.forEach(function(r){var o={uid:r.uid,name:r.name||'',nameBn:r.nameBn||'',cls:r.cls||'',roll:r.roll||'',rem:r.rem||'',subs:{},total:0};if(r.guest)o.guest=true;
@@ -3952,7 +3959,7 @@ V.compose=function(m,p){head(m,X('Send a notice','নোটিশ / বার্
   function build(u){var n=callName(u),b=fill(bo.value,u),hasN=/\{name\}/.test(bo.value);b=b.replace(/\{name\}/g,n);if(o.sal!=='n'&&!hasN)b=salOf(u,lg,o.sal)+'\n'+b;return{t:fill(ti.value,u).replace(/\{name\}/g,n),b:b,sig:sigOf(u.instId||S.head||(S.prof&&S.prof.instId)||'',lg),inst:u.instId||S.head||(S.prof&&S.prof.instId)||''};}
   function applyT(t){var k=lg==='bn'?1:0;tpl=t.k;o.man=false;o.sal=defSal();syncSal();if(t.k==='fee')setDue();ti.value=t.t[k];bo.value=t.b[k];drawChips();draw();}
   function drawChips(){chips.innerHTML='';NTPL.forEach(function(t){if(t.k==='fee'&&!feeOn())return;chips.appendChild(E('button',{class:'q-btn'+(tpl===t.k?'':' g'),style:'margin:0;padding:6px 11px;font-size:12.5px',onclick:function(){applyT(t);}},t.i+' '+t.l[LANG==='bn'?1:0]));});}
-  function recLoad(){rec=null;pvU=null;draw();var a=au.value;if(a==='user'){if(!ul){ul=[];usr.innerHTML='';usr.appendChild(E('option',{value:''},X('Loading…','লোড হচ্ছে…')));Promise.all([usersBy('student'),S.admin?usersBy('teacher'):Promise.resolve([])]).then(function(r){ul=sortPeople(r[0].concat(r[1]).filter(function(u){return u.status==='approved';}));usr.innerHTML='';usr.appendChild(E('option',{value:''},'— '+X('Select','নির্বাচন করুন')+' —'));ul.forEach(function(u,i){usr.appendChild(E('option',{value:i},(u.role==='teacher'?nm(u):clsAddr(u))+(u.role==='teacher'?' ('+X('teacher','শিক্ষক')+')':(u.cls?' · '+clsLab(u.cls):'')+(u.roll?' · '+X('Roll ','রোল ')+u.roll:''))));});},function(){toast(X('Could not load the list','তালিকা আনা যায়নি'));});}
+  function recLoad(){rec=null;pvU=null;draw();var a=au.value;if(a==='user'){if(!ul){ul=[];usr.innerHTML='';usr.appendChild(E('option',{value:''},X('Loading…','লোড হচ্ছে…')));Promise.all([usersBy('student'),S.admin?usersBy('teacher'):Promise.resolve([])]).then(function(r){ul=sortPeople(r[0].concat(r[1]).filter(function(u){return u.status==='approved';}));usr.innerHTML='';usr.appendChild(E('option',{value:''},'— '+X('Select','নির্বাচন করুন')+' —'));ul.forEach(function(u,i){usr.appendChild(E('option',{value:i},(u.role==='teacher'?nm(u):clsAddr(u))+(u.role==='teacher'?' ('+X('teacher','শিক্ষক')+')':(u.cls?' · '+clsLab(u.cls):'')+(u.roll?' · '+X('Roll ','রোল ')+bdg(u.roll):''))));});},function(){toast(X('Could not load the list','তালিকা আনা যায়নি'));});}
       if(ulPre&&usr.value==='all'){rec=ul.slice();pvU=ul[0];draw();return;}var u=ul&&ul[+usr.value];rec=u?[u]:[];pvU=u||null;draw();return;}
     var need=a==='teacher'?['teacher']:a==='all'?['student','teacher']:['student'];
     Promise.all(need.map(usersBy)).then(function(r){var l=[];r.forEach(function(x){l=l.concat(x);});l=l.filter(function(u){return u.status==='approved'&&(a.slice(0,4)!=='cls:'||u.cls===a.slice(4))&&(!S.head||S.admin||u.instId===S.head);});rec=sortPeople(l);pvS.innerHTML='';rec.slice(0,60).forEach(function(u,i){pvS.appendChild(E('option',{value:i},callName(u)+' — '+(u.role==='teacher'?nm(u):clsAddr(u))));});pvU=rec[0]||null;draw();},function(){rec=[];draw();});}
@@ -3994,7 +4001,7 @@ V.compose=function(m,p){head(m,X('Send a notice','নোটিশ / বার্
       if(wn&&u.wa!=='')btns.appendChild(aw=mk('WhatsApp','',function(t){return 'https://wa.me/'+wn+'?text='+encodeURIComponent(t);}));
       if(sn)btns.appendChild(as=mk(X('SMS','এসএমএস'),'g',function(t){return 'sms:+'+sn+'?&body='+encodeURIComponent(t);}));
       btns.appendChild(E('button',{class:'q-btn g',style:'margin:0',onclick:function(){copyTxt(ta.value);toast(X('Message copied','মেসেজ কপি হয়েছে'));}},X('Copy','কপি')));
-      chW.appendChild(E('div',{class:'qt h'+(i%4)},E('b',null,nm(u)+(u.cls?' · '+clsLab(u.cls):'')+(u.roll?' · '+X('Roll ','রোল ')+u.roll:'')),E('div',{class:'qm'},(phLine(u)||X('No phone number','ফোন নম্বর নেই'))),ta,btns));});}
+      chW.appendChild(E('div',{class:'qt h'+(i%4)},E('b',null,nm(u)+(u.cls?' · '+clsLab(u.cls):'')+(u.roll?' · '+X('Roll ','রোল ')+bdg(u.roll):'')),E('div',{class:'qm'},(phLine(u)||X('No phone number','ফোন নম্বর নেই'))),ta,btns));});}
   var chBox=E('div',null,E('button',{class:'q-btn big g',style:'margin-top:8px',onclick:chShow},'💬 '+X('Send by WhatsApp / SMS (open list)','WhatsApp / SMS-এ পাঠান (তালিকা খুলুন)')),chW);
   m.appendChild(pv);m.appendChild(send);m.appendChild(chBox);m.appendChild(hist);
   m.appendChild(E('div',{class:'qsec'},X('Notices on the board','নোটিশ বোর্ডের নোটিশ')));m.appendChild(sent);
@@ -4388,7 +4395,7 @@ V.attend=function(m){head(m,X('Attendance','হাজিরা'),X('Pick class a
       E('button',{type:'button',class:'q-btn g',style:'margin:0',onclick:function(){cur.forEach(function(u){marks[u.uid]='A';});draw();}},X('All absent','সবাই অনুপস্থিত')));
     function upd(){var c=cnt();sum.textContent=X('Present ','উপস্থিত ')+c.P+' · '+X('Absent ','অনুপস্থিত ')+c.A+' · '+X('Late ','দেরি ')+c.L+' / '+cur.length;}
     roster.append(bar,sum);
-    cur.forEach(function(u){var k=marks[u.uid]||'P',b=E('button',{type:'button',class:'att-r',style:'display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:5px 0;padding:10px 12px;border-radius:12px;border:1.5px solid #D9D2C3;background:#fff;font:600 14px system-ui;cursor:pointer'});
+    cur.forEach(function(u){var k=marks[u.uid]||'P',b=E('button',{type:'button',class:'att-r',style:'display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:5px 0;padding:10px 12px;border-radius:12px;border:1.5px solid #D9D2C3;background:#fff;font:600 14px var(--f,Hind Siliguri,system-ui);cursor:pointer'});
       function paint(){var s=SY[marks[u.uid]||'P'];b.innerHTML='';b.style.borderColor=s[0];b.style.background=marks[u.uid]==='A'?'#FBEAEC':marks[u.uid]==='L'?'#FFF3DC':'#fff';b.append(E('span',{style:'min-width:46px;color:#555'},u.roll||'—'),E('span',{style:'flex:1'},nm(u)),E('span',{style:'background:'+s[0]+';color:#fff;border-radius:99px;padding:3px 12px;font-size:12px'},s[2]));}
       b.onclick=function(){var c=marks[u.uid]||'P';marks[u.uid]=c==='P'?'A':c==='A'?'L':'P';paint();upd();};paint();roster.appendChild(b);});
     upd();
@@ -4412,7 +4419,7 @@ V.attrep=function(m){head(m,X('Attendance report','হাজিরা রিপ�
 V.myatt=function(m){head(m,X('My attendance','আমার হাজিরা'),X('Your presence record','আপনার উপস্থিতির হিসাব'));var f=S.f,p=S.prof||{},box=E('div');m.appendChild(box);box.appendChild(loadMsg());
   f.fs.getDocs(f.fs.query(f.fs.collection(f.db,'attendance'),f.fs.where('instId','==',p.instId||''),f.fs.where('cls','==',p.cls||''))).then(function(sn){var a=[];sn.forEach(function(d){var x=d.data();if(x.marks&&x.marks[S.u.uid])a.push({date:x.date,s:x.marks[S.u.uid]});});box.innerHTML='';if(!a.length){box.appendChild(empty(X('No attendance has been recorded yet.','এখনো কোনো হাজিরা রেকর্ড হয়নি।')));return;}
     a.sort(function(x,y){return x.date<y.date?1:-1;});var P=a.filter(function(x){return x.s!=='A';}).length,pc=Math.round(P*100/a.length);
-    box.appendChild(E('div',{style:'text-align:center;margin:14px 0'},E('div',{style:'font:800 40px system-ui;color:'+(pc<75?'#B0233B':'#0E7C5A')},pc+'%'),E('div',{class:'qm'},X('Present ','উপস্থিত ')+P+X(' of ',' / ')+a.length+X(' days',' দিন'))));
+    box.appendChild(E('div',{style:'text-align:center;margin:14px 0'},E('div',{style:'font:800 40px var(--f,Hind Siliguri,system-ui);color:'+(pc<75?'#B0233B':'#0E7C5A')},pc+'%'),E('div',{class:'qm'},X('Present ','উপস্থিত ')+P+X(' of ',' / ')+a.length+X(' days',' দিন'))));
     a.slice(0,60).forEach(function(x){var c=x.s==='A'?'#B0233B':x.s==='L'?'#B26B00':'#0E7C5A';box.appendChild(E('div',{style:'display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px solid #E8E2D4'},E('span',null,x.date),E('b',{style:'color:'+c},x.s==='A'?X('Absent','অনুপস্থিত'):x.s==='L'?X('Late','দেরি'):X('Present','উপস্থিত'))));});}).catch(fail);};
 function promNext(c){c=String(c==null?'':c).trim();var m=c.match(/^(.*?)([0-9০-৯]+)\s*$/);if(!m||/cadet/i.test(c))return null;var bn=/[০-৯]/.test(m[2]),n=parseInt(m[2].replace(/[০-৯]/g,function(h){return h.charCodeAt(0)-2534;}),10)+1;if(n>10)return null;var s=String(n);if(bn)s=s.replace(/[0-9]/g,function(d){return String.fromCharCode(2534+ +d);});return m[1]+s;}
 V.promote=function(m){if(!S.admin&&!S.head){go(S.mode==='teacher'?'today':'adash');return;}head(m,X('Year-end promotion','বছর শেষে শ্রেণি উত্তীর্ণকরণ'),X('Move students to the next class with new roll numbers','শিক্ষার্থীদের পরবর্তী শ্রেণিতে নতুন রোলসহ তোলা'));var f=S.f,iid=S.admin?'':myInstId(),box=E('div'),st=E('div',{class:'qm'}),plan=[],users=[];m.append(box,st);box.appendChild(loadMsg());
@@ -4470,6 +4477,50 @@ V.myhw=function(m){head(m,X('Homework','হোমওয়ার্ক'),X('Work
   f.fs.getDocs(f.fs.query(f.fs.collection(f.db,'homework'),f.fs.where('instId','==',p.instId||''),f.fs.where('cls','==',p.cls||''))).then(function(sn){var a=[];sn.forEach(function(d){a.push(Object.assign({id:d.id},d.data()));});box.innerHTML='';if(!a.length){box.appendChild(empty(X('No homework right now.','এখন কোনো হোমওয়ার্ক নেই।')));return;}
     a.sort(function(x,y){return (x.due||'')<(y.due||'')?-1:1;});a.slice(0,40).forEach(function(h){var dd=hwDays(h.due),late=dd<0,ck=E('input',{type:'checkbox',checked:!!done[h.id],onchange:function(){done[h.id]=this.checked?1:0;try{localStorage.setItem('iq_hwd_'+S.u.uid,JSON.stringify(done));}catch(e){}card.style.opacity=this.checked?.55:1;}}),
       card=E('div',{class:'qt h2',style:'opacity:'+(done[h.id]?.55:1)},E('h3',null,h.title),E('div',null,E('span',{class:'qpill',style:'background:'+(late?'#FBEAEC':dd<=1?'#FFF3DC':'#E6F4EE')},late?X('Past due','সময় শেষ'):dd===0?X('Due today','আজই শেষ'):dd+X(' days left',' দিন বাকি')),E('span',{class:'qpill'},h.due)),h.desc?E('div',{class:'qm'},h.desc):null,E('div',{class:'qm'},(h.byName||'')),E('label',{style:'display:flex;gap:8px;align-items:center;margin-top:6px;font-weight:600'},ck,X('Mark as done','শেষ করেছি')));box.appendChild(card);});}).catch(fail);};
+function bdg(x){x=String(x);return LANG==='bn'?x.replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'.charAt(+d);}):x;}
+function pageMore(host,items,draw,n){n=n||30;var shown=0,btn=null;
+  function lab(){return X('Show more','আরও দেখান')+' ('+(items.length-shown)+')';}
+  function more(){var end=Math.min(items.length,shown+n),i;for(i=shown;i<end;i++)host.insertBefore(draw(items[i],i),btn);shown=end;if(shown>=items.length){if(btn)btn.remove();btn=null;}else btn.textContent=bdg(lab());}
+  if(items.length>n){btn=E('button',{class:'q-btn g',type:'button','data-more':'1',style:'width:100%;margin:10px 0',onclick:more},'');host.appendChild(btn);}
+  more();}
+V.risk=function(m){head(m,X('Students at risk','ঝুঁকিতে থাকা ছাত্র'),X('Early warning: repeated absence, falling marks, overdue fees','আগাম সতর্কতা: টানা অনুপস্থিতি, নম্বর কমছে, বকেয়া ফি'));
+  var f=S.f,iid=S.admin?'':myInstId(),box=E('div'),inst=iid?instById(iid):null,td=today(),ymNow=td.slice(0,7),flt='all',list=E('div');m.appendChild(box);box.appendChild(loadMsg());
+  var cut=new Date(Date.now()-30*864e5),cutS=cut.getFullYear()+'-'+('0'+(cut.getMonth()+1)).slice(-2)+'-'+('0'+cut.getDate()).slice(-2);
+  var q=iid?usersIn('student',iid):usersBy('student'),
+    qa=f.fs.getDocs(iid?f.fs.query(f.fs.collection(f.db,'attendance'),f.fs.where('instId','==',iid)):f.fs.collection(f.db,'attendance')).then(function(sn){var a=[];sn.forEach(function(d){a.push(d.data());});return a;}).catch(function(){return[];}),
+    qf=feeOn()?feeDocs(iid?[f.fs.where('instId','==',iid)]:[]).catch(function(){return[];}):Promise.resolve([]);
+  Promise.all([q,qa,qf,loadResults()]).then(function(r){
+    var st=r[0].filter(function(u){return u.status==='approved';}),sheets=r[1].filter(function(s){return s&&s.marks;}).sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''));}),fees=r[2],res=r[3],rows=[],byU={};
+    res.forEach(function(x){(x.rows||[]).forEach(function(rw){if(rw&&rw.uid&&rw.pct!=null)(byU[rw.uid]=byU[rw.uid]||[]).push({d:String(x.date||''),p:+rw.pct});});});
+    st.forEach(function(u){var why=[],sc=0,mine=sheets.filter(function(s){return s.cls===u.cls&&s.marks[u.uid]!=null;}),streak=0,i;
+      for(i=0;i<mine.length;i++){if(mine[i].marks[u.uid]==='A')streak++;else break;}
+      var rec=mine.filter(function(s){return String(s.date||'')>=cutS;}),ab=rec.filter(function(s){return s.marks[u.uid]==='A';}).length;
+      if(streak>=3){sc+=streak>=5?3:2;why.push(X(streak+' absences in a row',streak+' দিন টানা অনুপস্থিত'));}
+      else if(rec.length>=4&&ab/rec.length>=0.3){sc+=1;why.push(X('Absent '+ab+' of last '+rec.length+' classes','শেষ '+rec.length+' ক্লাসের '+ab+'টিতে অনুপস্থিত'));}
+      var pts=(byU[u.uid]||[]).sort(function(a,b){return a.d<b.d?-1:1;}),last=pts[pts.length-1],prev=pts.slice(-4,-1);
+      if(last&&prev.length){var av=prev.reduce(function(a,b){return a+b.p;},0)/prev.length;if(av-last.p>=15){sc+=2;why.push(X('Marks fell: '+Math.round(av)+'% → '+Math.round(last.p)+'%','নম্বর কমেছে: '+Math.round(av)+'% → '+Math.round(last.p)+'%'));}}
+      if(last&&last.p<40){sc+=2;why.push(X('Latest result '+Math.round(last.p)+'%','সর্বশেষ ফল '+Math.round(last.p)+'%'));}
+      var od=fees.filter(function(x){return x.uid===u.uid&&String(x.ym||'')<ymNow&&fcalc(x,inst&&inst.plan).bal>0;});
+      if(od.length){var amt=od.reduce(function(a,x){return a+fcalc(x,inst&&inst.plan).bal;},0);sc+=od.length>=2?2:1;why.push(X(od.length+' month(s) fee due — ৳'+amt,od.length+' মাসের ফি বকেয়া — ৳'+amt));}
+      if(sc)rows.push({u:u,sc:sc,why:why});});
+    rows.sort(function(a,b){return b.sc-a.sc||String(nm(a.u)).localeCompare(String(nm(b.u)));});
+    var hi=rows.filter(function(x){return x.sc>=3;}),wa=rows.filter(function(x){return x.sc<3;});
+    box.innerHTML='';
+    var tiles=E('div',{style:'display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:6px 0 10px'});
+    [['all',X('All flagged','মোট'),rows.length],['hi',X('High risk','উচ্চ ঝুঁকি'),hi.length],['wa',X('Watch','নজরে রাখুন'),wa.length]].forEach(function(t){var b=E('button',{type:'button','data-f':t[0],class:'q-btn'+(flt===t[0]?'':' g'),style:'margin:0;display:block;text-align:center',onclick:function(){flt=t[0];draw();}},E('b',{style:'font-size:20px;display:block'},bdg(t[2])),E('span',{style:'font-size:12px'},t[1]));tiles.appendChild(b);});
+    box.appendChild(tiles);box.appendChild(list);
+    function draw(){[].forEach.call(tiles.children,function(b){b.className='q-btn'+(flt===b.getAttribute('data-f')?'':' g');});list.innerHTML='';
+      var src=flt==='hi'?hi:(flt==='wa'?wa:rows);
+      if(!src.length){list.appendChild(empty(rows.length?X('Nothing in this group.','এই দলে কেউ নেই।'):X('No student needs attention right now. Good news!','এখন কারও দিকে বিশেষ নজর দরকার নেই। সুখবর!')));return;}
+      pageMore(list,src,function(x){var u=x.u,w=waNum(u),card=E('div',{class:'qt h'+(x.sc>=3?'0':'1'),style:'margin:8px 0'});
+        card.appendChild(E('div',{style:'display:flex;gap:8px;align-items:center;justify-content:space-between'},E('b',null,nm(u)),E('span',{class:'qpill'},x.sc>=3?X('High risk','উচ্চ ঝুঁকি'):X('Watch','নজরে রাখুন'))));
+        card.appendChild(E('div',{class:'qm'},clsLab(u.cls||'')+(u.roll?' · '+X('Roll ','রোল ')+bdg(u.roll):'')));
+        x.why.forEach(function(t){card.appendChild(E('div',{style:'margin-top:4px;font-size:13.5px'},'• '+bdg(t)));});
+        var bt=E('div',{style:'display:flex;gap:8px;flex-wrap:wrap;margin-top:8px'});
+        bt.appendChild(E('button',{type:'button',class:'q-btn g',style:'margin:0',onclick:function(){go('sprofile',{u:u,from:'risk'});}},X('Open profile','প্রোফাইল')));
+        if(w)bt.appendChild(E('a',{class:'q-btn g',style:'margin:0;text-decoration:none',target:'_blank',rel:'noopener',href:'https://wa.me/'+w+'?text='+encodeURIComponent(X('Assalamu alaikum. About '+nm(u)+': '+x.why.join('; ')+'. Please contact the institution.','আসসালামু আলাইকুম। '+nm(u)+' সম্পর্কে: '+x.why.join('; ')+'। অনুগ্রহ করে প্রতিষ্ঠানের সঙ্গে যোগাযোগ করুন।'))},'WhatsApp'));
+        card.appendChild(bt);return card;},25);}
+    draw();}).catch(function(e){box.innerHTML='';box.appendChild(empty(X('Could not load. Check your internet.','লোড করা যায়নি। ইন্টারনেট দেখুন।')));});};
 V.trends=function(m){head(m,X('Trends','ট্রেন্ড'),X('Fee collection and attendance over the last 6 months','গত ৬ মাসের ফি আদায় ও হাজিরা'));var f=S.f,iid=S.admin?'':myInstId(),box=E('div');m.appendChild(box);box.appendChild(loadMsg());
   var mons=[],d=new Date();d.setDate(1);for(var i=5;i>=0;i--){var x=new Date(d.getFullYear(),d.getMonth()-i,1);mons.push(x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2));}
   function bars(title,series,fmt,colors,names){var W=330,H=150,p=24,n=mons.length,mx=Math.max.apply(null,[1].concat([].concat.apply([],series))),NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg'),gw=(W-2*p)/n,bw=gw/(series.length+1);s.setAttribute('viewBox','0 0 '+W+' '+(H+18));s.setAttribute('style','width:100%;max-width:460px;display:block;margin:6px auto');
@@ -4494,7 +4545,7 @@ V.monthly=function(m){head(m,X('Monthly summary','মাসিক সারস�
     var billed=0,paid=0,dueN=0;r[1].forEach(function(x){var c=fcalc(x,null);billed+=c.tot;paid+=Math.min(c.paid,c.tot);if(c.bal>0)dueN++;});
     var rs=r[2].filter(function(x){return String(x.date||'').slice(0,7)===ym;}),pcs=[];rs.forEach(function(x){(x.rows||[]).forEach(function(w){if(w.pct!=null)pcs.push(+w.pct);});});
     var avg=pcs.length?Math.round(pcs.reduce(function(a,b){return a+b;},0)/pcs.length):0;
-    function tile(t,v,sub,c){return E('div',{class:'qt h'+c},E('div',{class:'qm'},t),E('div',{style:'font:800 26px system-ui'},v),sub?E('div',{class:'qm'},sub):null);}
+    function tile(t,v,sub,c){return E('div',{class:'qt h'+c},E('div',{class:'qm'},t),E('div',{style:'font:800 26px var(--f,Hind Siliguri,system-ui)'},v),sub?E('div',{class:'qm'},sub):null);}
     box.innerHTML='';box.appendChild(E('div',{class:'qm',style:'font-weight:700'},ymLab(ym)));
     box.appendChild(tile(X('Attendance','উপস্থিতি'),(an?Math.round(ap*100/an):0)+'%',dg(Object.keys(days).length)+X(' day(s) recorded',' দিনের হাজিরা নেওয়া হয়েছে'),0));
     box.appendChild(tile(X('Results published','প্রকাশিত ফল'),dg(rs.length),X('Average score ','গড় নম্বর ')+avg+'%',1));
@@ -4516,7 +4567,7 @@ function tpull(){var u=S.u;if(!u||!S.f||TP[u.uid])return;TP[u.uid]='busy';var f=
   f.fs.getDoc(f.fs.doc(f.db,'tutProgress',u.uid)).then(function(d){if(d.exists()){var m=tmerge(tst(),(d.data()||{}).data||{});try{localStorage.setItem('iq_tut_'+u.uid,JSON.stringify(m));}catch(e){}}TP[u.uid]='done';tpush();}).catch(function(){TP[u.uid]='done';});}
 function bt(t,fn,cl){return E('button',{type:'button',class:'q-btn '+(cl||''),style:'margin:8px 8px 0 0',onclick:fn},t);}
 function inp(ph,ty){return E('input',{class:'q-in',placeholder:ph,type:ty||'text',style:'margin:4px 0'});}
-(function(){if(document.getElementById('tut-css'))return;var s=document.createElement('style');s.id='tut-css';s.textContent='.tut-demo{background:#FFF3DC;border:1.5px dashed #B26B00;color:#6B4200;border-radius:12px;padding:8px 12px;font:600 12.5px system-ui;margin:8px 0}.tut-card{background:#fff;border:1.5px solid #D9D2C3;border-radius:16px;padding:14px;margin:8px 0}.tut-card h3{margin:6px 0;color:#0B4F4A}.tut-dots{display:flex;gap:6px}.tut-dots i{height:6px;flex:1;border-radius:9px;background:#E3DDCE}.tut-dots i.on{background:#5B3DF5}.tut-area{margin:10px 0;padding:10px;border-radius:12px;background:#F4F0E8}.tut-fb{font-weight:700;min-height:20px;margin:4px 0}.tut-r{display:flex;align-items:center;gap:10px;width:100%;margin:4px 0;padding:9px 12px;border-radius:11px;border:1.5px solid #D9D2C3;background:#fff;font:600 14px system-ui;cursor:pointer;text-align:left}.tut-r.a{background:#FBEAEC;border-color:#B0233B}.tut-r.on{background:#E6F4EE;border-color:#0E7C5A}.tut-r.bad{background:#FBEAEC;border-color:#B0233B}.tut-sheet{position:relative;width:100%;height:92px;background:#fff;border:1px solid #bbb;border-radius:6px}.tut-sheet b{position:absolute;width:12px;height:12px;background:#111}.tut-ring{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:20px;border-radius:99px;background:#5B3DF5;color:#fff;font:700 11px system-ui;padding:0 7px}.tut-coach{background:linear-gradient(135deg,#4B3FD1,#7A4DE0);color:#fff;border-radius:16px;padding:12px 14px;margin:10px 0}.tut-coach b{display:block;font-size:15px}.tut-coach small{opacity:.9}.tut-coach .q-btn{background:#fff;color:#3B2FB8;margin:8px 8px 0 0}.tut-coach .q-btn.g{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}.tut-strip{background:#EDE9FF;border:1px solid #CFC6FA;color:#2F2790;border-radius:12px;padding:8px 12px;margin:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:600 13px system-ui}.tut-strip button{border:0;border-radius:9px;padding:6px 12px;font:700 12.5px system-ui;cursor:pointer;background:#4B3FD1;color:#fff}.tut-strip button.x{background:transparent;color:#2F2790}';document.head.appendChild(s);})();
+(function(){if(document.getElementById('tut-css'))return;var s=document.createElement('style');s.id='tut-css';s.textContent='.tut-demo{background:#FFF3DC;border:1.5px dashed #B26B00;color:#6B4200;border-radius:12px;padding:8px 12px;font:600 12.5px var(--f,Hind Siliguri,system-ui);margin:8px 0}.tut-card{background:#fff;border:1.5px solid #D9D2C3;border-radius:16px;padding:14px;margin:8px 0}.tut-card h3{margin:6px 0;color:#0B4F4A}.tut-dots{display:flex;gap:6px}.tut-dots i{height:6px;flex:1;border-radius:9px;background:#E3DDCE}.tut-dots i.on{background:#5B3DF5}.tut-area{margin:10px 0;padding:10px;border-radius:12px;background:#F4F0E8}.tut-fb{font-weight:700;min-height:20px;margin:4px 0}.tut-r{display:flex;align-items:center;gap:10px;width:100%;margin:4px 0;padding:9px 12px;border-radius:11px;border:1.5px solid #D9D2C3;background:#fff;font:600 14px var(--f,Hind Siliguri,system-ui);cursor:pointer;text-align:left}.tut-r.a{background:#FBEAEC;border-color:#B0233B}.tut-r.on{background:#E6F4EE;border-color:#0E7C5A}.tut-r.bad{background:#FBEAEC;border-color:#B0233B}.tut-sheet{position:relative;width:100%;height:92px;background:#fff;border:1px solid #bbb;border-radius:6px}.tut-sheet b{position:absolute;width:12px;height:12px;background:#111}.tut-ring{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:20px;border-radius:99px;background:#5B3DF5;color:#fff;font:700 11px var(--f,Hind Siliguri,system-ui);padding:0 7px}.tut-coach{background:linear-gradient(135deg,#4B3FD1,#7A4DE0);color:#fff;border-radius:16px;padding:12px 14px;margin:10px 0}.tut-coach b{display:block;font-size:15px}.tut-coach small{opacity:.9}.tut-coach .q-btn{background:#fff;color:#3B2FB8;margin:8px 8px 0 0}.tut-coach .q-btn.g{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}.tut-strip{background:#EDE9FF;border:1px solid #CFC6FA;color:#2F2790;border-radius:12px;padding:8px 12px;margin:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:600 13px var(--f,Hind Siliguri,system-ui)}.tut-strip button{border:0;border-radius:9px;padding:6px 12px;font:700 12.5px var(--f,Hind Siliguri,system-ui);cursor:pointer;background:#4B3FD1;color:#fff}.tut-strip button.x{background:transparent;color:#2F2790}';document.head.appendChild(s);})();
 /* ----- practice widgets ----- */
 function mTour(items){return function(box,ok){var seen={},info=E('div',{class:'qm',style:'margin-top:8px;font-weight:600'},X('Tap each menu item to see what it does.','প্রতিটি মেনুতে ট্যাপ করে দেখুন সেটি কী করে।')),g=E('div',{style:'display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px'});
   items.forEach(function(it,i){var b=E('button',{type:'button',class:'tut-r'},E('span',null,it[0]),E('span',{style:'flex:1'},X(it[1],it[2])));b.onclick=function(){seen[i]=1;b.classList.add('on');info.textContent=X(it[3],it[4]);if(Object.keys(seen).length===items.length)ok(X('You know your whole menu.','আপনি পুরো মেনু চিনে ফেলেছেন।'));};g.appendChild(b);});box.append(g,info);};}
@@ -4607,7 +4658,7 @@ function lt(l){return X(l.t[0],l.t[1]);}
 function allowed(l){return trole()==='admin'||l.r.indexOf(trole())>=0;}
 function finish(m,l){var s=tst();s.d=s.d||{};s.d[l.id]=1;tsv(s);var nx=nextL(trole());m.innerHTML='';head(m,X('Tutorial','টিউটরিয়াল'),lt(l));m.appendChild(E('div',{class:'tut-card',style:'text-align:center'},E('div',{style:'font-size:44px'},'🎉'),E('h3',null,X('Lesson complete','পাঠ সম্পন্ন')),E('div',{class:'qm'},lt(l)),l.real&&canGo(l.real)?bt(X('Try it for real →','এবার আসলটায় করুন →'),function(){go(l.real);}):null,nx?bt(X('Next: ','পরের পাঠ: ')+lt(nx),function(){go('tutorial',{id:nx.id});}):null,bt(X('All lessons','সব পাঠ'),function(){go('tutorial');},'g')));}
 function canGo(v){return !!V[v]&&featOn(v)&&(v!=='fees'||feeOn());}
-function runL(m,l){var i=0,card=E('div',{class:'tut-card'});m.appendChild(E('div',{style:'font:700 15px system-ui;color:#0B4F4A;margin:6px 0'},l.ic+' '+lt(l)));m.appendChild(E('div',{class:'tut-demo'},X('DEMO — practice area. Nothing here touches real data.','ডেমো — প্র্যাকটিস এলাকা। আসল তথ্যে কিছুই বদলায় না।')));m.appendChild(card);
+function runL(m,l){var i=0,card=E('div',{class:'tut-card'});m.appendChild(E('div',{style:'font:700 15px var(--f,Hind Siliguri,system-ui);color:#0B4F4A;margin:6px 0'},l.ic+' '+lt(l)));m.appendChild(E('div',{class:'tut-demo'},X('DEMO — practice area. Nothing here touches real data.','ডেমো — প্র্যাকটিস এলাকা। আসল তথ্যে কিছুই বদলায় না।')));m.appendChild(card);
   function draw(){card.innerHTML='';var s=l.s[i],okd=!s.a,dots=E('div',{class:'tut-dots'}),area=E('div',{class:'tut-area'}),fb=E('div',{class:'tut-fb'}),nb;l.s.forEach(function(_,k){dots.appendChild(E('i',{class:k<=i?'on':''}));});
     nb=bt(i===l.s.length-1?X('Finish','শেষ করুন'):X('Next','পরের ধাপ'),function(){if(i===l.s.length-1)finish(m,l);else{i++;draw();}});nb.disabled=!okd;nb.style.opacity=okd?1:.45;
     var bk=i?bt(X('Back','পিছনে'),function(){i--;draw();},'g'):null;
@@ -4736,15 +4787,625 @@ setTimeout(function(){setInterval(function(){try{if(S.u&&S.main&&!TR&&(tpull(),T
 
 
 (function(){var o=V.tutorial;if(!o)return;V.tutorial=function(m,p){var r=o(m,p);try{if(p&&p.id)return r;var me=trole(),tot=mine(me).length,dn=doneN(me),pc=tot?Math.round(dn*100/tot):0,lv=pc>=100?[X('Master','মাস্টার'),'👑']:pc>=60?[X('Practitioner','দক্ষ'),'🚀']:pc>=25?[X('Explorer','অনুসন্ধানী'),'🧭']:[X('Newcomer','নতুন'),'🌱'],R=34,C=2*Math.PI*R;
-var h=E('div',{class:'tt-hero'},E('div',{class:'tt-hr'},E('div',{style:'position:relative;width:84px;height:84px'},(function(){var d=document.createElement('div');d.innerHTML='<svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="'+R+'" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="8"/><circle cx="42" cy="42" r="'+R+'" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-pc/100)).toFixed(1)+'" transform="rotate(-90 42 42)"/></svg>';return d.firstChild;})(),E('b',{style:'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 20px system-ui'},pc+'%')),E('div',{style:'flex:1;min-width:0'},E('div',{style:'font:700 12px system-ui;opacity:.85;letter-spacing:.5px;text-transform:uppercase'},X('Your level','আপনার স্তর')),E('div',{style:'font:800 22px system-ui'},lv[1]+' '+lv[0]),E('div',{style:'font:500 13px system-ui;opacity:.9'},dn+' / '+tot+' '+X('lessons done','পাঠ শেষ')))),E('div',{class:'tt-hb'},E('button',{type:'button',onclick:function(){IQTOUR.app();}},'🧭 '+X('Take the app tour','অ্যাপ ট্যুর নিন')),E('button',{type:'button',onclick:function(){IQTOUR.page(S.view);}},'✨ '+X('Tour this page','এই পাতার ট্যুর'))));
+var h=E('div',{class:'tt-hero'},E('div',{class:'tt-hr'},E('div',{style:'position:relative;width:84px;height:84px'},(function(){var d=document.createElement('div');d.innerHTML='<svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="'+R+'" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="8"/><circle cx="42" cy="42" r="'+R+'" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-pc/100)).toFixed(1)+'" transform="rotate(-90 42 42)"/></svg>';return d.firstChild;})(),E('b',{style:'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 20px var(--f,Hind Siliguri,system-ui)'},pc+'%')),E('div',{style:'flex:1;min-width:0'},E('div',{style:'font:700 12px var(--f,Hind Siliguri,system-ui);opacity:.85;letter-spacing:.5px;text-transform:uppercase'},X('Your level','আপনার স্তর')),E('div',{style:'font:800 22px var(--f,Hind Siliguri,system-ui)'},lv[1]+' '+lv[0]),E('div',{style:'font:500 13px var(--f,Hind Siliguri,system-ui);opacity:.9'},dn+' / '+tot+' '+X('lessons done','পাঠ শেষ')))),E('div',{class:'tt-hb'},E('button',{type:'button',onclick:function(){IQTOUR.app();}},'🧭 '+X('Take the app tour','অ্যাপ ট্যুর নিন')),E('button',{type:'button',onclick:function(){IQTOUR.page(S.view);}},'✨ '+X('Tour this page','এই পাতার ট্যুর'))));
 m.insertBefore(h,m.children[1]||null);}catch(e){}return r;};})();
+/* ===== Auto demo: a coded "video". The app drives its own real screens (cursor, typing, taps) and narrates each step. Nothing is saved. ===== */
+var DM=null,DMR=null,DMG=0;
+function dmCss(){if(document.getElementById('dm-css'))return;var st=document.createElement('style');st.id='dm-css';st.textContent=
+'.dm-shield{position:fixed;inset:0;z-index:2147483100;background:transparent;touch-action:none}'+
+'.dm-cur{position:fixed;z-index:2147483300;width:28px;height:28px;left:50%;top:60%;pointer-events:none;transition:left .7s cubic-bezier(.22,.8,.24,1),top .7s cubic-bezier(.22,.8,.24,1);filter:drop-shadow(0 3px 5px rgba(0,0,0,.38))}'+
+'.dm-rip{position:fixed;z-index:2147483250;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:3px solid #7A4DE0;pointer-events:none;animation:dmrip .6s ease-out forwards}@keyframes dmrip{to{transform:scale(4.5);opacity:0}}'+
+'.dm-ring{position:fixed;z-index:2147483200;border:3px solid #F2A93B;border-radius:12px;pointer-events:none;transition:all .35s;box-shadow:0 0 0 3000px rgba(20,22,50,.16),0 0 18px 4px rgba(242,169,59,.55)}'+
+'.dm-cap{position:fixed;left:12px;right:12px;z-index:2147483400;max-width:540px;margin:0 auto;padding:12px 15px;border-radius:16px;background:linear-gradient(135deg,#312E81,#5B21B6);color:#fff;font:600 15px/1.5 var(--f,"Hind Siliguri","Instrument Sans",system-ui,sans-serif);box-shadow:0 16px 40px -12px rgba(30,20,80,.65)}'+
+'.dm-cap small{display:block;opacity:.72;font-weight:700;margin-bottom:3px;font-size:11px;letter-spacing:.07em;text-transform:uppercase}'+
+'.dm-bar{position:fixed;left:0;right:0;bottom:0;z-index:2147483450;display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#1E1B4B;color:#fff;font:600 13px var(--f,"Hind Siliguri",system-ui,sans-serif)}'+
+'.dm-bar button{font:700 13px var(--f,"Hind Siliguri",system-ui,sans-serif);color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:7px 12px;cursor:pointer}'+
+'.dm-bar button.on{background:linear-gradient(135deg,#6D5BF0,#8B5CF6);border-color:transparent}.dm-bar .dm-n{opacity:.8;min-width:64px;text-align:center}'+
+'.dm-pg{position:absolute;left:0;top:0;height:3px;background:#F2A93B;transition:width .3s}'+
+'.dm-end{position:fixed;left:12px;right:12px;bottom:66px;z-index:2147483420;max-width:540px;margin:0 auto;padding:16px;border-radius:18px;background:#fff;color:#1B1F3B;box-shadow:0 20px 50px -12px rgba(20,20,60,.55);border:2px solid #C9C0F4;font-family:var(--f,"Hind Siliguri",system-ui,sans-serif)}'+
+'.dm-end h3{margin:0 0 4px;font-size:17px;color:#0B4F4A}.dm-end p{margin:0 0 10px;color:#46526B;font-size:14px}.dm-end .q-btn{margin:4px 6px 0 0}'+
+'.dm-menu{position:fixed;inset:0;z-index:2147483460;background:rgba(20,22,50,.5);display:flex;align-items:flex-end;justify-content:center}.dm-menu>div{width:100%;max-width:560px;max-height:78vh;overflow:auto;background:#F4F0E8;border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px))}'+
+'.dm-ch{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:10px;margin:6px 0;border-radius:14px;border:1px solid #DDD6C6;background:#fff;cursor:pointer;font-family:inherit}.dm-ch b{display:block;color:#1B1F3B}.dm-ch small{color:#6A6F86}.dm-ch.ok{border-color:#0E7C5A}'+
+'.dm-card{border-radius:18px;padding:14px;margin:10px 0;background:linear-gradient(135deg,#EEEBFF,#F6EFFF);border:1px solid #CFC8F5}';
+document.head.appendChild(st);}
+function dmT(a){return Array.isArray(a)?X(a[0],a[1]):(a||'');}
+function dmVis(e){return vis(e)&&!e.closest('.dm-bar,.dm-cap,.dm-end,.dm-menu,.dm-cur,.iqp-ov');}
+function dmFind(f){if(!f)return null;if(typeof f==='function')return f();var a;
+  if(typeof f==='string'){a=[].slice.call(document.querySelectorAll(f)).filter(dmVis);return a[0]||null;}
+  if(f.v){var n=document.querySelector('[data-v="'+f.v+'"]');return n&&vis(n)?n:null;}
+  a=[].slice.call(document.querySelectorAll(f.s||'button,a,summary,label,[role=button],.q-btn,.qt,.tut-r')).filter(function(e){return dmVis(e)&&!e.closest('.pt-side');});
+  if(f.t){var ts=[].concat(f.t).map(function(x){return String(x).toLowerCase();});a=a.filter(function(e){var nz=function(z){return z.replace(/\u09C1\u09A8/g,'\u09CB');},tx=nz((e.textContent||'').toLowerCase());return ts.some(function(t){return tx.indexOf(nz(t))>=0;});});a.sort(function(x,y){return (x.textContent||'').length-(y.textContent||'').length;});}
+  return a[f.i||0]||null;}
+function dmSleep(ms){return new Promise(function(res){if(!DM||DM.stop)return res();var t=setTimeout(done,DM.fast?8:ms/DM.sp);DM.cut=done;function done(){clearTimeout(t);DM.cut=null;res();}}).then(dmGate);}
+function dmGate(){return new Promise(function(res){if(!DM||!DM.paused)return res();DM.resume=res;});}
+function dmCap(t,half){if(!DM)return;var c=DM.cap;if(!t){c.style.display='none';return;}c.innerHTML='';c.appendChild(E('small',null,DM.ch?dmT(DM.ch.t):''));c.appendChild(document.createTextNode(dmT(t)));c.style.display='block';
+  var low=half==='low';c.style.top=low?'12px':'auto';c.style.bottom=low?'auto':'122px';}
+function dmMove(el){var r=el.getBoundingClientRect(),x=r.left+Math.min(r.width/2,60),y=r.top+Math.min(r.height/2,24);DM.cur.style.left=x+'px';DM.cur.style.top=y+'px';return [x,y,r];}
+function dmRing(el){var r=el.getBoundingClientRect(),p=6;DM.ring.style.display='block';DM.ring.style.left=(r.left-p)+'px';DM.ring.style.top=(r.top-p)+'px';DM.ring.style.width=(r.width+p*2)+'px';DM.ring.style.height=(r.height+p*2)+'px';}
+function dmRip(x,y){var d=E('div',{class:'dm-rip'});d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(function(){d.remove();},650);}
+async function dmTarget(st){var el=null,tries=0;while(!el&&tries<(DM.fast?40:6)){el=dmFind(st.f);if(!el){tries++;await new Promise(function(r){setTimeout(r,DM.fast?80:250);});}if(DM.stop)return null;}
+  if(!el){DM.miss.push((DM.ch&&DM.ch.id)+'#'+DM.i+':'+String(JSON.stringify(st.f)||(st.f&&st.f.toString().slice(0,50))).slice(0,60));return null;}
+  try{el.scrollIntoView({block:'center',behavior:DM.fast?'auto':'smooth'});}catch(e){}await dmSleep(380);return el;}
+function dmSet(el,val){var pr=el.tagName==='TEXTAREA'?HTMLTextAreaElement.prototype:HTMLInputElement.prototype,ds=Object.getOwnPropertyDescriptor(pr,'value');ds.set.call(el,val);el.dispatchEvent(new Event('input',{bubbles:true}));}
+async function dmTypeInto(el,text){try{el.focus();}catch(e){}dmSet(el,'');var i=0,n=text.length>90?4:(text.length>40?2:1);while(i<text.length&&!DM.stop){i=Math.min(text.length,i+n);dmSet(el,text.slice(0,i));await dmSleep(DM.fast?1:34);}el.dispatchEvent(new Event('change',{bubbles:true}));}
+function dmClose(){document.querySelectorAll('.iqx-ov,#pt-rcpt,.iqp-ov').forEach(function(x){if(!x.closest('.dm-menu'))x.remove();});}
+async function dmStep(st){var G=DMG;
+  if(st.k==='wt'){await dmSleep(st.ms);return;}
+  if(st.k==='say'){dmCap(st.t,st.pos);DM.cur.style.opacity=.0;await dmSleep(st.ms||(1500+dmT(st.t).length*42));return;}
+  if(st.k==='go'){var p=st.p;if(!V[p]||!featOn(p)||(p==='fees'&&!feeOn())){DM.miss.push('page:'+p);dmCap([ 'This part is switched off by the master, so we skip it.','এই অংশটি মাস্টার বন্ধ রেখেছেন, তাই এটি বাদ দিয়ে এগোচ্ছি।'],'low');await dmSleep(1800);DM.skipRest=!!st.must;return;}
+    dmClose();DM.ring.style.display='none';try{go(p,st.q);}catch(e){DM.miss.push('go:'+p);}await dmSleep(1100);window.scrollTo(0,0);return;}
+  if(st.k==='esc'){dmClose();DM.ring.style.display='none';await dmSleep(300);return;}
+  if(st.k==='fn'){try{await st.fn();}catch(e){DM.miss.push('fn:'+e);}return;}
+  var el=await dmTarget(st);if(DM.stop)return;
+  if(st.t){var r0=el?el.getBoundingClientRect():null;dmCap(st.t,r0&&r0.top>window.innerHeight*0.5?'low':'hi');}
+  if(!el){await dmSleep(st.t?1500:200);return;}
+  DM.cur.style.opacity=1;var pos=dmMove(el);dmRing(el);await dmSleep(st.k==='hl'?(st.ms||(1500+(st.t?dmT(st.t).length*34:0))):750);if(!DM||DM.stop||DMG!==G)return;
+  if(st.k==='ck'){dmRip(pos[0],pos[1]);try{el.click();}catch(e){}await dmSleep(st.w||800);if(DM&&DM.fast&&st.w>=900)await new Promise(function(r){setTimeout(r,700);});}
+  else if(st.k==='ty'){await dmTypeInto(el,dmT(st.x));await dmSleep(500);}
+  else if(st.k==='dt'){dmSet(el,st.x);el.dispatchEvent(new Event('change',{bubbles:true}));await dmSleep(500);}
+  else if(st.k==='pk'){var o=[].slice.call(el.options||[]),ix=typeof st.o==='number'?st.o:Math.max(0,o.findIndex(function(x){return (x.textContent||'').toLowerCase().indexOf(String(st.o).toLowerCase())>=0;}));if(!o[ix])ix=Math.min(1,o.length-1);dmRip(pos[0],pos[1]);try{el.click();}catch(e){}await dmSleep(650);var op=document.querySelectorAll('.iqp-opt')[ix];if(op){var rr=dmMove(op);dmRip(rr[0],rr[1]);await dmSleep(450);op.click();}else{el.selectedIndex=ix;el.dispatchEvent(new Event('change',{bubbles:true}));}await dmSleep(900);}
+}
+async function dmPlay(ch,from){dmShut();var g=++DMG;DM.ch=ch;DM.i=from||0;DM.skipRest=false;DM.end&&DM.end.remove();DM.end=null;dmClose();dmCap(null);
+  while(DM&&!DM.stop&&g===DMG&&DM.i<ch.s.length){await dmGate();if(!DM||DM.stop||g!==DMG)return;var st=ch.s[DM.i];DM.pg.style.width=Math.round(DM.i*100/ch.s.length)+'%';DM.num.textContent=dg(DM.i+1)+'/'+dg(ch.s.length);try{await dmStep(st);}catch(e){DM.miss.push('err:'+(e&&e.message));}if(!DM||g!==DMG)return;if(DM.skipRest)break;DM.i++;}
+  if(!DM||DM.stop||g!==DMG)return;DM.pg.style.width='100%';dmChapterEnd(ch);}
+function dmDone(id){try{var s=tst();s.w=s.w||{};s.w[id]=1;tsv(s);}catch(e){}}
+function dmChapterEnd(ch){dmClose();DM.ring.style.display='none';DM.cur.style.opacity=0;dmCap(null);dmDone(ch.id);
+  var list=DM.reel,ix=list.indexOf(ch),nx=list[ix+1],lesson=ch.l&&LS.filter(function(x){return x.id===ch.l;})[0],btns=E('div');
+  if(lesson&&allowed(lesson))btns.appendChild(bt(X('Practice this lesson','এই পাঠ প্র্যাকটিস করুন'),function(){dmStop(true);go('tutorial',{id:ch.l});}));
+  if(ch.pg&&V[ch.pg]&&featOn(ch.pg))btns.appendChild(bt(X('Practice this page','এই পেজে প্র্যাকটিস করুন'),function(){dmStop(true);go(ch.pg);},lesson?'g':''));
+  btns.appendChild(bt(X('Watch again','আবার দেখুন'),function(){dmPlay(ch,0);},'g'));
+  if(nx)btns.appendChild(bt(X('Next: ','পরের: ')+dmT(nx.t)+' ›',function(){dmPlay(nx,0);},'g'));
+  btns.appendChild(bt(X('All chapters','সব অধ্যায়'),function(){dmMenu();},'g'));
+  DM.end=E('div',{class:'dm-end'},E('h3',null,'✓ '+dmT(ch.t)),E('p',null,X('That was the whole walk-through. Nothing was saved. Now try it yourself.','পুরো ধাপগুলো দেখানো হলো। কিছুই সংরক্ষিত হয়নি। এবার নিজে করে দেখুন।')),btns);document.body.appendChild(DM.end);}
+function dmMenu(){if(!DM)return;var wasP=DM.paused;DM.paused=true;var ov=E('div',{class:'dm-menu'}),box=E('div');ov.appendChild(box);var w=tst().w||{};
+  box.appendChild(E('h3',{style:'margin:0 0 6px;color:#0B4F4A'},X('Chapters','অধ্যায়সমূহ')));
+  DM.reel.forEach(function(c,i){box.appendChild(E('button',{type:'button',class:'dm-ch'+(w[c.id]?' ok':''),onclick:function(){ov.remove();DM.paused=false;if(DM.resume){var r=DM.resume;DM.resume=null;r();}DM.chg=true;if(DM.cut)DM.cut();dmStart(DM.role,i);}},E('span',{style:'font-size:24px'},c.ic),E('span',{style:'flex:1'},E('b',null,dmT(c.t)),E('small',null,dmT(c.d))),w[c.id]?E('b',{style:'color:#0E7C5A'},'✓'):null));});
+  box.appendChild(E('button',{class:'q-btn g',style:'width:100%;margin-top:6px',onclick:function(){ov.remove();DM.paused=wasP;if(!wasP&&DM.resume){var r=DM.resume;DM.resume=null;r();}}},X('Close','বন্ধ করুন')));document.body.appendChild(ov);}
+function dmShut(){try{document.querySelectorAll('.qs-ov').forEach(function(x){x.remove();});}catch(e){}}
+window.IQ_DMF=function(f){return DM?dmF(f):null;};
+function dmStop(keep){if(!DM)return;try{dmShut();}catch(e){}var d=DM;d.stop=true;if(d.cut)d.cut();if(d.resume)d.resume();d.root.remove();d.end&&d.end.remove();document.removeEventListener('click',d.guard,true);window.print=d.print;window.open=d.open;if(S.f&&d.f0)S.f=d.f0;try{window.IQ_CLR&&window.IQ_CLR();}catch(e){}DM=null;dmClose();if(!keep){try{go('tutorial');}catch(e){}}}
+/* ===== Demo school: sample data shown only while the auto-demo runs and the real list is empty ===== */
+var DMD=null;
+function dmBuildData(){var n=Date.now(),D=864e5,d=new Date(),p2=function(x){return x<10?'0'+x:''+x;},ymd=function(o){var t=new Date(n-o*D);return t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(t.getDate());},ym=ymd(0).slice(0,7),ym1=ymd(31).slice(0,7),O={},CB='Class Cadet Batch',I='$I';
+ var st=[['s1','Abrar Hossain Khan','আবরার হোসেইন খান','Abrar','আবরার','626001',CB],['s2','Sadia Akter','সাদিয়া আখতার','Sadia','সাদিয়া','626002',CB],['s3','Tanvir Ahmed','তানভীর আহমেদ','Tanvir','তানভীর','626003',CB],['s4','Nusrat Jahan','নুসরাত জাহান','Nusrat','নুসরাত','626004',CB],['s5','Rafiq Islam','রফিক ইসলাম','Rafiq','রফিক','626005','Class 9'],['s6','Mim Chowdhury','মিম চৌধুরী','Mim','মিম','626006','Class 9']];
+ O['institutions/i1']={id:'i1',nameEn:'Pathfinder Cadet Care',nameBn:'পাথফাইন্ডার ক্যাডেট কেয়ার',plan:{tuition:{'Class Cadet Batch':1500,'Class 9':1200,'Class 8':1000},fine:50,dueDay:10},address:'New Market, Dhaka',phone:'01700000000'};
+ O['settings/marking']={classes:[CB,'Class 9','Class 8'],subjects:['BGS','English','Math','Physics'],cats:['MCQ','Written','Practical'],passPct:33,examNames:['Weekly Exam','Monthly Test','Model Test']};
+ O['users/dmt1']={uid:'dmt1',email:'teacher@demo.school',role:'teacher',status:'approved',nameEn:'Rahman Sir',nameBn:'রহমান স্যার',name:'Rahman Sir',instId:I,createdAt:n-90*D,roll:'1001'};
+ O['users/dmh1']={uid:'dmh1',email:'head@demo.school',role:'teacher',status:'approved',nameEn:'Karim Sir (Head)',nameBn:'করিম স্যার (প্রধান)',name:'Karim Sir (Head)',instId:I,createdAt:n-120*D,roll:'1002',headOf:I};
+ st.forEach(function(s,i){O['users/'+s[0]]={uid:s[0],email:s[0]+'@demo.school',role:'student',status:'approved',nameEn:s[1],nameBn:s[2],name:s[1],nickEn:s[3],nick:s[3],instId:I,createdAt:n-60*D,cls:s[6],roll:s[5],phone:'0171000000'+(i+1),fatherName:'Mr. Xyz',school:'Udayan High School',address:'New Market',birthDate:'2010-05-1'+(i+1)};});
+ O['users/dmp1']={uid:'dmp1',email:'new.student@demo.school',role:'student',status:'pending',nameEn:'Farhan Kabir',nameBn:'ফারহান কবির',name:'Farhan Kabir',instId:I,createdAt:n-1*D,cls:CB,roll:'626007'};
+ O['users/dmp2']={uid:'dmp2',email:'new.teacher@demo.school',role:'teacher',status:'pending',nameEn:'Salma Madam',nameBn:'সালমা ম্যাডাম',name:'Salma Madam',instId:I,createdAt:n-2*D};
+ st.slice(0,4).forEach(function(s,i){var due=1500,pay=i===0?500:(i===1?1500:0);O['fees/dmf'+i]={id:'dmf'+i,uid:s[0],instId:I,ym:ym,due:due,disc:0,pays:pay?[{amt:pay,at:n-3*D,rcpt:'R-10'+i,by:'Master Admin'}]:[],nameEn:s[1],nameBn:s[2],name:s[1],cls:s[6],roll:s[5],createdAt:n-5*D};});
+ O['fees/dmf9']={id:'dmf9',uid:'s1',instId:I,ym:ym1,due:1500,disc:0,pays:[{amt:1500,at:n-33*D,rcpt:'R-090',by:'Master Admin'}],nameEn:st[0][1],nameBn:st[0][2],name:st[0][1],cls:CB,roll:'626001',createdAt:n-35*D};
+ var qs=[{id:'a1',type:'mcq',text:'Unit of force is?',opts:['Newton','Joule','Watt','Pascal'],ans:[0],pts:1,req:true,ex:'Force is measured in newtons.'},{id:'a2',type:'mcq',text:'Speed = ?',opts:['Distance / time','Time / distance','Distance × time','Distance + time'],ans:[0],pts:1,req:true,ex:''},{id:'a3',type:'mcq',text:'Which one is a vector?',opts:['Mass','Velocity','Time','Speed'],ans:[1],pts:1,req:true,ex:''},{id:'a4',type:'mcq',text:'Acceleration due to gravity is about?',opts:['9.8 m/s²','98 m/s²','0.98 m/s²','1 m/s²'],ans:[0],pts:1,req:true,ex:''}];
+ O['quizzes/dmq1']={id:'dmq1',title:'Physics Quiz – Motion',desc:'Chapter 2',code:'1042',t:n-2*D,s:{tm:10},q:qs};
+ O['quizzes/dmq2']={id:'dmq2',title:'Math Quiz – Algebra',desc:'Chapter 4',code:'1043',t:n-4*D,s:{tm:8},q:[{id:'b1',type:'mcq',text:'2 + 3 = ?',opts:['4','5','6','7'],ans:[1],pts:1,req:true,ex:''},{id:'b2',type:'mcq',text:'x + 2 = 5, x = ?',opts:['2','3','4','5'],ans:[1],pts:1,req:true,ex:''}]};
+ O['qlinks/DMLINK01']={qid:'dmq1',cls:[CB],on:true,t:n-2*D,code:'1042',title:'Physics Quiz – Motion'};
+ O['qlinks/DMLINK02']={qid:'dmq2',cls:['Class 9'],on:true,t:n-4*D,code:'1043',title:'Math Quiz – Algebra'};
+ O['notices/dmn1']={id:'dmn1',title:'Welcome to the new term',titleBn:'নতুন টার্মে স্বাগতম',body:'Classes start Saturday at 4 pm.',bodyBn:'শনিবার বিকেল ৪টা থেকে ক্লাস শুরু।',aud:'all',at:n-1*D,by:'head@demo.school',byName:'Karim Sir',lvl:'important',pin:true,type:'general',instId:I};
+ O['notices/dmn2']={id:'dmn2',title:'Weekly Exam on Saturday',titleBn:'শনিবার সাপ্তাহিক পরীক্ষা',body:'Bring your pen and admit card.',bodyBn:'কলম ও প্রবেশপত্র আনবে।',aud:'all',at:n-2*D,by:'teacher@demo.school',byName:'Rahman Sir',lvl:'info',pin:false,type:'general',instId:I};
+ O['homework/dmhw1']={instId:I,cls:CB,title:'Math exercise 4 — page 52',desc:'Solve problems 1 to 10 and bring the notebook.',due:ymd(-2),by:'dmt1',byName:'Rahman Sir',at:n-1*D};
+ O['homework/dmhw2']={instId:I,cls:CB,title:'Physics: write the laws of motion',desc:'Three laws with one example each.',due:ymd(-4),by:'dmt1',byName:'Rahman Sir',at:n-2*D};
+ [1,2,3].forEach(function(k){var mk={};st.slice(0,4).forEach(function(s,i){mk[s[0]]=(k===2&&i===3)?'A':(k===3&&i===2?'L':'P');});var c={P:0,A:0,L:0};Object.keys(mk).forEach(function(u){c[mk[u]]++;});O['attendance/dmat'+k]={instId:I,cls:CB,batch:'',date:ymd(k),marks:mk,present:c.P,absent:c.A,late:c.L,total:4,by:'dmt1',byName:'Rahman Sir',at:n-k*D};});
+ O['materials/dmm1']={id:'dmm1',title:'Physics Chapter 3 – Notes',subject:'Physics',teacherName:'Rahman Sir',kind:'drive',fileId:'abc123',url:'https://drive.google.com/file/d/abc123/view',cls:[CB],uids:[],t:n-1*D,expAt:0,home:true,size:0,instId:I,byUid:'dmt1',byName:'Rahman Sir',v:2};
+ O['materials/dmm2']={id:'dmm2',title:'Newton\'s laws — video lecture',subject:'Physics',teacherName:'Rahman Sir',kind:'youtube',fileId:'dQw4w9WgXcQ',url:'https://www.youtube.com/watch?v=dQw4w9WgXcQ',cls:[CB],uids:[],t:n-2*D,expAt:0,home:false,size:0,instId:I,byUid:'dmt1',byName:'Rahman Sir',v:2};
+ var sc={s1:[25,60],s2:[24,61],s3:[20,45],s4:[18,40]},rk={s1:1,s2:1,s3:3,s4:4};
+ O['exams/dmx1']={title:'Weekly Exam',titleBn:'',titleEn:'',date:ymd(3),cls:CB,subjects:[{id:'sbgs',name:'BGS',parts:[{id:'pmcq',name:'MCQ',max:30},{id:'pwr',name:'Written',max:70}]}],updatedAt:n-3*D,createdBy:'head@demo.school',createdAt:n-5*D,published:true,pubAt:n-3*D,instId:I};
+ O['exams/dmx2']={title:'Monthly Test',titleBn:'',titleEn:'',date:ymd(-3),cls:CB,subjects:[{id:'sbgs',name:'BGS',parts:[{id:'pmcq',name:'MCQ',max:30},{id:'pwr',name:'Written',max:70}]},{id:'seng',name:'English',parts:[{id:'pe',name:'Written',max:100}]}],updatedAt:n-1*D,createdBy:'head@demo.school',createdAt:n-1*D,published:false,instId:I};
+ var rows=[];st.slice(0,4).forEach(function(s){var t=sc[s[0]][0]+sc[s[0]][1];O['exams/dmx1/marks/'+s[0]]={uid:s[0],name:s[1],nameBn:s[2],cls:CB,roll:s[5],rem:'',s:{sbgs:{p:{pmcq:sc[s[0]][0],pwr:sc[s[0]][1]},ab:false}}};O['exams/dmx2/marks/'+s[0]]={uid:s[0],name:s[1],nameBn:s[2],cls:CB,roll:s[5],rem:'',s:{}};rows.push({uid:s[0],name:s[1],nameBn:s[2],cls:CB,roll:s[5],rem:'',subs:{sbgs:{t:t,max:100,ab:false}},total:t,pct:t,rank:rk[s[0]]});});
+ O['results/dmx1']={title:'Weekly Exam',titleBn:'',titleEn:'',date:ymd(3),cls:CB,max:100,subjects:[{id:'sbgs',name:'BGS',max:100}],rows:rows,hi:{total:85,subs:{sbgs:85}},n:4,instId:I,pubAt:n-3*D};
+ O['users/s1/inbox/dmi1']={type:'result',title:'Result published: Weekly Exam',body:'Your result is now in the Results menu.',instId:I,lang:'en',lvl:'info',pop:false,os:false,pin:false,at:n-3*D,exp:n+30*D,read:false};
+ O['users/s1/inbox/dmi2']={type:'fee',title:'Payment received',body:'৳500 received. Balance ৳1,000.',instId:I,lang:'en',lvl:'info',pop:false,os:false,pin:false,at:n-3*D,exp:n+30*D,read:true};
+ O['queries/dmqq1']={uid:'s1',instId:I,name:'Abrar Hossain Khan',text:'Sir, is the Weekly Exam syllabus Chapter 2 only?',at:n-1*D,status:'open',cls:CB};
+ [['exam.publish','Weekly Exam'],['fee.pay','Abrar Hossain Khan'],['student.approve','Sadia Akter']].forEach(function(a,i){O['auditLog/dmau'+i]={by:'head@demo.school',byName:'Karim Sir',act:a[0],target:a[1],at:n-(i+1)*3600e3,instId:I,detail:''};});
+ return O;}
+function dmRes(v,u){if(v==null)return v;if(typeof v==='string'){if(v==='$I')return u.instId||'';if(v==='$U')return u.uid||'';return v;}if(Array.isArray(v))return v.map(function(x){return dmRes(x,u);});if(typeof v==='object'){var o={};Object.keys(v).forEach(function(k){o[k]=dmRes(v[k],u);});return o;}return v;}
+function dmWrap(f){var fs0=f.fs,P=new WeakMap(),Q=new WeakMap(),W=new WeakMap(),u=(S.prof||S.u||{}),me=S.u&&S.u.uid,stu=(S.prof&&S.prof.role)==='student';
+ if(!DMD)DMD=dmBuildData();
+ function mine(){return {instId:(S.prof&&S.prof.instId)||'',uid:me||''};}
+ function docs(path,cons){var re=new RegExp('^'+path.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'/[^/]+$'),out=[],U=mine();
+  Object.keys(DMD).forEach(function(k){if(!re.test(k))return;var dta=dmRes(DMD[k],U);if(stu&&dta&&dta.uid==='s1')dta.uid=me;if(stu&&dta&&dta.rows)dta.rows.forEach(function(r){if(r.uid==='s1')r.uid=me;});
+   var ok=true;(cons||[]).forEach(function(c){if(!c||!c.w)return;var fl=c.w[0],op=c.w[1],val=c.w[2],x=dta[fl];if(fl==='instId'||fl==='uid'&&val===me&&stu===false)return;if(fl==='uid'&&val===me){if(!(dta.uid===me||dta.uid==='s1'))ok=false;return;}
+    if(op==='==')ok=ok&&x===val;else if(op==='!=')ok=ok&&x!==val;else if(op==='in')ok=ok&&(val||[]).indexOf(x)>=0;else if(op==='array-contains')ok=ok&&Array.isArray(x)&&x.indexOf(val)>=0;else if(op==='>=')ok=ok&&x>=val;else if(op==='<=')ok=ok&&x<=val;else if(op==='>')ok=ok&&x>val;else if(op==='<')ok=ok&&x<val;});
+   if(ok)out.push({id:k.split('/').pop(),data:dta,path:k});});
+  var ob=(cons||[]).filter(function(c){return c&&c.o;})[0];if(ob){var fl=ob.o[0],dir=ob.o[1]==='desc'?-1:1;out.sort(function(a,b){return a.data[fl]>b.data[fl]?dir:(a.data[fl]<b.data[fl]?-dir:0);});}
+  var lm=(cons||[]).filter(function(c){return c&&c.l;})[0];if(lm)out=out.slice(0,lm.l);return out;}
+ function snap(list){var ds=list.map(function(r){return {id:r.id,exists:function(){return true;},data:function(){return JSON.parse(JSON.stringify(r.data));},ref:{id:r.id,path:r.path}};});return {docs:ds,empty:!ds.length,size:ds.length,forEach:function(cb){ds.forEach(cb);},docChanges:function(){return ds.map(function(d){return {type:'added',doc:d};});}};}
+ function info(q){return Q.get(q);}
+ var fs=Object.assign({},fs0);
+ fs.collection=function(db){var r=fs0.collection.apply(fs0,arguments);try{P.set(r,[].slice.call(arguments,1).join('/'));}catch(e){}return r;};
+ fs.doc=function(db){var r=fs0.doc.apply(fs0,arguments);try{P.set(r,[].slice.call(arguments,1).join('/'));}catch(e){}return r;};
+ ['where','orderBy','limit'].forEach(function(k){if(!fs0[k])return;fs[k]=function(){var r=fs0[k].apply(fs0,arguments),a=arguments;try{W.set(r,k==='where'?{w:[a[0],a[1],a[2]]}:(k==='orderBy'?{o:[a[0],a[1]]}:{l:a[0]}));}catch(e){}return r;};});
+ fs.query=function(ref){var r=fs0.query.apply(fs0,arguments),cs=[].slice.call(arguments,1).map(function(c){return W.get(c);});try{Q.set(r,{p:P.get(ref),c:cs});}catch(e){}return r;};
+ function pathOf(q){var i=info(q);if(i)return i;var p=P.get(q);return p?{p:p,c:[]}:null;}
+ fs.getDocs=function(q){var i=pathOf(q);return fs0.getDocs.apply(fs0,arguments).then(function(sn){if(i&&i.p&&sn&&sn.empty){var l=docs(i.p,i.c);if(l.length)return snap(l);}return sn;});};
+ fs.getDoc=function(r){return fs0.getDoc.apply(fs0,arguments).then(function(s){var p=P.get(r);if(p&&s&&!s.exists()&&DMD[p]){var d=DMD[p];return {id:p.split('/').pop(),exists:function(){return true;},data:function(){return dmRes(d,mine());},ref:r};}return s;});};
+ fs.onSnapshot=function(q,cb,eb){var i=pathOf(q),a=[].slice.call(arguments);if(i&&i.p&&typeof cb==='function'&&!/^users\/[^/]+$/.test(i.p)){a[1]=function(sn){if(sn&&sn.empty){var l=docs(i.p,i.c);if(l.length)return cb(snap(l));}return cb(sn);};}return fs0.onSnapshot.apply(fs0,a);};
+ return fs;}
+
+function dmF(f){function ok(){return Promise.resolve();}var base=Object.assign({},f,{fs:dmWrap(f)});var fs=Object.assign({},base.fs,{setDoc:ok,updateDoc:ok,deleteDoc:ok,addDoc:function(){return Promise.resolve({id:'demo'});},runTransaction:function(){return Promise.resolve();},writeBatch:function(){return {set:function(){},update:function(){},delete:function(){},commit:ok};}});return Object.assign({},f,{fs:fs});}
+function dmStart(role,idx,opt){opt=opt||{};var reel=DMR[role]||[];if(!reel.length)return;if(DM)dmStop(true);dmCss();
+  var root=E('div',{class:'dm-root'}),shield=E('div',{class:'dm-shield'}),cur=document.createElementNS?null:null;
+  var curEl=E('div',{class:'dm-cur'});curEl.innerHTML='<svg viewBox="0 0 28 28" width="28" height="28"><path d="M5 3l16 9-7 2-3 7z" fill="#fff" stroke="#1E1B4B" stroke-width="2" stroke-linejoin="round"/></svg>';curEl.style.opacity=0;
+  var ring=E('div',{class:'dm-ring'});ring.style.display='none';var cap=E('div',{class:'dm-cap'});cap.style.display='none';
+  var pg=E('div',{class:'dm-pg'}),num=E('span',{class:'dm-n'}),bar=E('div',{class:'dm-bar'});bar.appendChild(pg);
+  var pb=E('button',{type:'button',class:'on',onclick:function(){DM.paused=!DM.paused;pb.textContent=DM.paused?'▶ '+X('Play','চালান'):'❚❚ '+X('Pause','থামান');pb.className=DM.paused?'':'on';if(!DM.paused&&DM.resume){var r=DM.resume;DM.resume=null;r();}}},'❚❚ '+X('Pause','থামান'));
+  var sp=E('button',{type:'button',onclick:function(){DM.sp=DM.sp===1?1.6:(DM.sp===1.6?2.4:1);sp.textContent=DM.sp+'×';}},'1×');
+  bar.append(E('button',{type:'button',onclick:function(){var i=Math.max(0,DM.reel.indexOf(DM.ch)-1);DM.chg=true;if(DM.cut)DM.cut();dmStart(DM.role,i);}},'‹‹'),pb,E('button',{type:'button',onclick:function(){if(DM.cut)DM.cut();}},X('Skip','এগিয়ে')+' ›'),sp,num,E('button',{type:'button',onclick:dmMenu},'☰ '+X('Chapters','অধ্যায়')),E('button',{type:'button',onclick:function(){dmStop();}},'✕'));
+  root.append(shield,ring,cap,curEl,bar);document.body.appendChild(root);
+  DM={role:role,reel:reel,root:root,cur:curEl,ring:ring,cap:cap,pg:pg,num:num,sp:1,paused:false,stop:false,miss:[],fast:!!opt.fast,f0:S.f,print:window.print,open:window.open,ch:null,i:0};
+  DM.guard=function(e){var a=e.target&&e.target.closest&&e.target.closest('a[download],a[target=_blank]');if(a){e.preventDefault();}};document.addEventListener('click',DM.guard,true);window.print=function(){};window.open=function(){return null;};
+  try{S.f=dmF(S.f);}catch(e){}try{window.IQ_CLR&&window.IQ_CLR();}catch(e){}
+  dmPlay(reel[idx||0],0);}
+
+function dmBuild(){
+var sy=function(en,bn,ms,pos){return {k:'say',t:[en,bn],ms:ms,pos:pos};},
+ gp=function(p,q,must){return {k:'go',p:p,q:q,must:must};},
+ hl=function(f,en,bn,ms){return {k:'hl',f:f,t:en?[en,bn]:null,ms:ms};},
+ ck=function(f,en,bn,w){return {k:'ck',f:f,t:en?[en,bn]:null,w:w};},
+ ty=function(f,en,bn,cap,capbn){return {k:'ty',f:f,x:[en,bn===undefined?en:bn],t:cap?[cap,capbn]:null};},
+ dt=function(f,x,en,bn){return {k:'dt',f:f,x:x,t:en?[en,bn]:null};},
+ pk=function(f,o,en,bn){return {k:'pk',f:f,o:o,t:en?[en,bn]:null};},
+ wt=function(ms){return {k:'wt',ms:ms};},esc={k:'esc'},
+ B=function(en,bn){return {t:bn?[en,bn]:[en]};},
+ T=function(en,bn){return {s:'h1,h2,h3,b,label,span,p,small,button,a,summary,.qt,.qsec',t:bn?[en,bn]:[en]};},
+ LB=function(en,bn){return function(){var x=[en,bn||'',(window.UBM&&window.UBM(en))||''].filter(Boolean),a=[].slice.call(document.querySelectorAll('.qs-ov button,.qs-ov summary,.qv button')).filter(function(b){if(!dmVis(b))return false;var t=(b.innerText||'').trim().split('\n')[0].trim();return x.indexOf(t)>=0;});return a[a.length-1]||null;};},
+ LBS=function(en,bn){return function(){var x=[en,bn||'',(window.UBM&&window.UBM(en))||''].filter(Boolean),a=[].slice.call(document.querySelectorAll('.qshade button')).filter(function(b){return dmVis(b)&&x.indexOf((b.innerText||'').trim().split('\n')[0].trim())>=0;});return a[a.length-1]||null;};},
+ LT=function(t){return function(){var a=[].slice.call(document.querySelectorAll('.qs-ov button')).filter(function(b){var q=b.title||b.getAttribute('aria-label')||'';return dmVis(b)&&(q===t||q===(window.UBM&&window.UBM(t)));});return a[a.length-1]||null;};},
+ LN=function(k){return function(){var a=[].slice.call(document.querySelectorAll('.qshade button')).filter(dmVis);return a[k<0?a.length+k:k]||null;};},
+ LBC=function(en,bn){return function(){var x=[en,bn||'',(window.UBM&&window.UBM(en))||''].filter(Boolean),a=[].slice.call(document.querySelectorAll('.qs-ov button,.qv button')).filter(function(b){if(!dmVis(b))return false;var t=(b.innerText||'');return x.some(function(y){return t.indexOf(y)>=0;});});return a[a.length-1]||null;};},
+ LQ=function(sel,k){return function(){var cs=[].slice.call(document.querySelectorAll('.qs-ov .qt')).filter(function(c){return c.querySelector('textarea');}),c=cs[cs.length-1];if(!c)return null;var a=[].slice.call(c.querySelectorAll(sel)).filter(function(e){return true;});return a[k<0?a.length+k:(k||0)]||null;};},
+ Q=function(c){return c;},V0=function(c,i){return {s:c,i:i||0};},
+ I=function(n){return function(){var a=[].slice.call(document.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]),textarea')).filter(function(e){return dmVis(e)&&!e.closest('.pt-side');});return a[n]||null;};},
+ Sl=function(n){return function(){var a=[].slice.call(document.querySelectorAll('select')).filter(function(e){return dmVis(e)&&!e.closest('.pt-side');});return a[n]||null;};},
+ C=function(id,ic,en,bn,den,dbn,l,pg,s){return {id:id,ic:ic,t:[en,bn],d:[den,dbn],l:l,pg:pg,s:s};};
+function dayPlus(n){var d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
+var R={teacher:[],student:[],head:[],admin:[]};
+/* ---------------- TEACHER ---------------- */
+R.teacher.push(
+C('dt1','🏠','Your home and menu','আপনার হোম ও মেনু','Where everything is, in one minute','এক মিনিটে সবকিছু কোথায়','t1','today',[
+ gp('today'),
+ sy('Welcome! Let us take a quick walk around your teacher space. Nothing you see here is saved.','স্বাগতম! চলুন আপনার শিক্ষক-স্পেসটা একটু ঘুরে দেখি। এখানে যা দেখানো হবে তার কিছুই সংরক্ষিত হবে না।'),
+ hl('#todayLeft','This card is "What\'s left today": classes without attendance, exams waiting for marks, fees due. Tap any row to jump straight there.','এটি "আজ কী বাকি" কার্ড: কোন শ্রেণির হাজিরা বাকি, কোন পরীক্ষার নম্বর বাকি, কত ফি বকেয়া। যেকোনো সারিতে ট্যাপ করলেই সেখানে চলে যাবেন।'),
+ hl({v:'attend'},'The menu lists every tool. On a phone, tap the ☰ button to open it.','মেনুতে সব টুল আছে। ফোনে ☰ বাটনে ট্যাপ করলে মেনু খোলে।'),
+ hl({v:'tutorial'},'Come back to Tutorial any time to watch these lessons again or practise with demo data.','যেকোনো সময় টিউটোরিয়ালে ফিরে এসে এই পাঠগুলো আবার দেখতে বা ডেমো তথ্যে প্র্যাকটিস করতে পারেন।'),
+ hl({v:'profile'},'My profile: your name, photo and phone. Students use your phone number to contact you on WhatsApp.','আমার প্রোফাইল: আপনার নাম, ছবি ও ফোন নম্বর। ছাত্ররা এই নম্বরে আপনাকে হোয়াটসঅ্যাপে বার্তা পাঠায়।')]),
+C('dt2','✅','Take attendance','হাজিরা নিন','Tap only the absent students','শুধু অনুপস্থিতদের ট্যাপ করুন','t2','attend',[
+ gp('attend'),
+ sy('Attendance takes about ten seconds. First choose the class.','হাজিরা নিতে প্রায় দশ সেকেন্ড লাগে। আগে শ্রেণি বেছে নিন।'),
+ pk(Sl(0),1,'Open the class list and pick your class — this is the app\'s own picker, not the phone\'s.','শ্রেণির তালিকা খুলে আপনার শ্রেণি বাছুন — এটি অ্যাপের নিজস্ব পিকার, ফোনের নয়।'),
+ hl(I(0),'If your class has sections or batches, type the batch here (optional).','শ্রেণির সেকশন বা ব্যাচ থাকলে এখানে লিখুন (ঐচ্ছিক)।'),
+ hl(Q('input[type=date]'),'The date is today by default. You can pick an earlier day to fill in a missed one.','তারিখ ডিফল্টভাবে আজকের। ছুটে যাওয়া দিনের হাজিরা তুলতে আগের তারিখ বাছতে পারেন।'),
+ ck(Q('.att-r'),'Everyone starts as Present. Tap only a student who is absent.','সবাই শুরুতে উপস্থিত। শুধু যে অনুপস্থিত তাকে ট্যাপ করুন।'),
+ ck(Q('.att-r'),'Tapped by mistake? Tap again to undo.','ভুলে ট্যাপ হয়ে গেলে আবার ট্যাপ করুন, ঠিক হয়ে যাবে।'),
+ hl(B('Save attendance','হাজিরা সংরক্ষণ করুন'),'One tap on Save and the record is kept. Parents and the head can see the percentage.','সংরক্ষণে একবার ট্যাপ করলেই রেকর্ড থাকে। অভিভাবক ও প্রধান শতকরা হার দেখতে পারেন।'),
+ hl(B('Attendance report','হাজিরা রিপোর্ট'),'The monthly report shows every student\'s percentage. You can print it from here.','মাসিক রিপোর্টে প্রতিটি ছাত্রের শতকরা হার থাকে। এখান থেকেই প্রিন্ট করতে পারেন।')]),
+C('dt3','📝','Exams: create and organise','পরীক্ষা: তৈরি ও গোছানো','Search, groups, templates','সার্চ, গ্রুপ, রেডিমেড ছক','','exams',[
+ gp('exams'),
+ sy('The Exams page keeps all your exams in one tidy list.','পরীক্ষা পেজে আপনার সব পরীক্ষা একটি গোছানো তালিকায় থাকে।'),
+ ty(I(0),'Weekly','সাপ্তাহিক','Type a word in Search to find an exam fast.','দ্রুত খুঁজতে সার্চে একটি শব্দ লিখুন।'),
+ ty(I(0),'',  '', 'Clear it again to see everything.','মুছে দিলে আবার সব দেখাবে।'),
+ hl(B('Draft','খসড়া'),'The chips filter by status: All, Draft, Published.','চিপগুলো অবস্থা অনুযায়ী ছাঁকে: সব, খসড়া, প্রকাশিত।'),
+ hl(Q('.qgh,.qgroup,.qt h3'),'Exams are grouped by class. Tap a group title to fold it.','পরীক্ষাগুলো শ্রেণি অনুযায়ী গ্রুপ করা। গ্রুপের নামে ট্যাপ করলে ভাঁজ হয়।'),
+ ck(B('More','আরও'),'"More" keeps the rarely used actions (copy, delete…) out of the way.','"আরও"-তে কম-লাগা কাজ (কপি, মোছা…) লুকানো থাকে।'),
+ ck(B('New exam','নতুন পরীক্ষা'),'Now a new exam.','এবার নতুন পরীক্ষা।'),
+ hl(T('Ready-made templates','রেডিমেড ছক'),'Ready-made templates fill the subjects and marks for you.','রেডিমেড ছক বেছে নিলে বিষয় ও নম্বর নিজেই বসে যায়।'),
+ ck({s:'button',t:['Weekly test','সাপ্তাহিক পরীক্ষা']},'Tap "Weekly test"…','"সাপ্তাহিক পরীক্ষা" ট্যাপ করুন…'),
+ sy('…the subjects and marks appear. Change anything you like, then save. (We do not save in this demo.)','…বিষয় ও নম্বর বসে গেল। যা খুশি বদলে সংরক্ষণ করুন। (এই ডেমোতে সংরক্ষণ হয় না।)')]),
+C('dt4','🧮','Marks entry and publishing results','নম্বর এন্ট্রি ও ফল প্রকাশ','Type marks, see grade and rank live','লেখার সাথে সাথে গ্রেড ও র‍্যাংক','t3','marks',[
+ gp('marks'),
+ sy('Marks entry: pick the exam, then type each student\'s marks.','নম্বর এন্ট্রি: পরীক্ষা বেছে প্রতিটি ছাত্রের নম্বর লিখুন।'),
+ hl(I(0),'Search by name, nickname or roll to jump to a student.','নাম, ডাকনাম বা রোল লিখে ছাত্রকে খুঁজে নিন।'),
+ hl(B('Only pending','শুধু বাকিরা'),'"Only pending" hides students whose marks are already in.','"শুধু বাকি" চাপলে যাদের নম্বর দেওয়া হয়ে গেছে তারা সরে যায়।'),
+ hl(B('Next pending','পরের বাকি'),'"Next pending" jumps to the next student with no marks.','"পরের বাকি" সরাসরি পরের নম্বরহীন ছাত্রে নিয়ে যায়।'),
+ hl(B('Import OMR','OMR ফল আনুন'),'Used OMR sheets? Import the scanned marks here.','OMR শিট ব্যবহার করেছেন? স্ক্যান করা নম্বর এখান থেকে আনুন।'),
+ hl(B('Publish result','\u09AB\u09B2\u09BE\u09AB\u09B2 \u09AA\u09CD\u09B0\u0995\u09BE\u09B6'),'When all marks are in, tap Publish. Students see their result at once.','সব নম্বর হয়ে গেলে প্রকাশ করুন। ছাত্ররা সাথে সাথে ফল দেখবে।'),
+ gp('tutorial',{id:'t3'}),
+ sy('Now the hands-on demo with three demo students.','এবার তিনজন ডেমো ছাত্র নিয়ে হাতে-কলমে ডেমো।'),
+ ty(V0('input[type=number]',0),'78','78','Type 78 for the first student.','প্রথম ছাত্রের জন্য ৭৮ লিখুন।'),
+ ty(V0('input[type=number]',1),'91','91','Then 91 for the second.','তারপর দ্বিতীয় জনের জন্য ৯১।'),
+ ty(V0('input[type=number]',2),'150','150','Try 150 on purpose — the app warns you that it is above the limit.','ইচ্ছে করে ১৫০ লিখে দেখুন — সীমার বেশি বলে অ্যাপ সতর্ক করবে।'),
+ ty(V0('input[type=number]',2),'64','64','Fix it to 64. Grade and rank update live.','৬৪ করে দিন। গ্রেড ও র‍্যাংক সাথে সাথে বদলে যায়।')]),
+C('dt5','🎯','Quiz Studio: tour, links and printing','কুইজ স্টুডিও: ঘুরে দেখা, লিংক ও প্রিন্ট','Open, share a link, print, preview','খোলা, লিংক শেয়ার, প্রিন্ট, প্রিভিউ','t8','studio',[
+ gp('studio'),
+ {k:'fn',fn:function(){return new Promise(function(r){setTimeout(r,DM&&DM.fast?1300:200);});}},
+ sy('Quiz Studio is where you build quizzes, share them and print them. Here we use sample quizzes — nothing is saved.','কুইজ স্টুডিওতে কুইজ বানানো, শেয়ার করা ও ছাপা হয়। এখানে নমুনা কুইজ ব্যবহার করছি — কিছুই সংরক্ষিত হবে না।'),
+ hl(LB('New quiz'),'"New quiz" opens an empty quiz. You will build one in the next chapter.','"নতুন কুইজ" ফাঁকা কুইজ খোলে। পরের অধ্যায়ে একটি বানিয়ে দেখাব।'),
+ hl(LB('OMR scanner'),'OMR scanner: take a photo of answer sheets and the marks are read for you.','OMR স্ক্যানার: উত্তরপত্রের ছবি তুললে নম্বর নিজে নিজে পড়ে নেয়।'),
+ hl(LB('Smart paste'),'Smart paste turns copied text into questions. See it in the chapter after next.','স্মার্ট পেস্ট কপি করা লেখাকে প্রশ্নে বদলে দেয়। এর পরের অধ্যায়ে দেখব।'),
+ hl(LB('Prompts'),'Prompts are ready instructions for ChatGPT or Claude to write questions for you.','প্রম্পট হলো ChatGPT বা Claude-কে দিয়ে প্রশ্ন লিখিয়ে নেওয়ার তৈরি নির্দেশ।'),
+ hl('.qs-ov input[type=search], .qs-ov .qs-bar ~ * input, .qs-ov input.q-in','Search your quizzes by title or exam code.','শিরোনাম বা এক্সাম কোড দিয়ে কুইজ খুঁজুন।'),
+ hl('.qs-ov .qz','Each card is one quiz: title, exam code and number of questions.','প্রতিটি কার্ড একটি কুইজ: শিরোনাম, এক্সাম কোড ও প্রশ্নসংখ্যা।'),
+ hl(LB('Link'),'"Link" makes a private link and QR code for a class. Students open it to take the quiz.','"লিংক" একটি শ্রেণির জন্য ব্যক্তিগত লিংক ও QR বানায়। ছাত্ররা সেটি খুলে কুইজ দেয়।'),
+ ck(LB('Link'),null,null,900),
+ ck(LB('Class Cadet Batch','ক্লাস ক্যাডেট ব্যাচ'),'Choose which class may open the link.','কোন শ্রেণি লিংকটি খুলতে পারবে তা বাছুন।'),
+ ck(LB('7 days','৭ দিন'),'Set when the link expires — or choose No expiry.','লিংক কবে বন্ধ হবে ঠিক করুন — বা "মেয়াদ নেই" বাছুন।'),
+ ck(LB('Create','তৈরি করুন'),'"Create" makes the link and the QR code.','"তৈরি করুন" চাপলে লিংক ও QR তৈরি হয়।',1400),
+ ck(LBC('Quizzes','কুইজ'),'Back to your quizzes.','আপনার কুইজের তালিকায় ফিরে আসুন।',700),
+ ck(LB('Print','প্রিন্ট'),'"Print" prepares the question paper.','"প্রিন্ট" প্রশ্নপত্র তৈরি করে।',900),
+ ck(LB('A4'),'Choose the paper size.','কাগজের মাপ বাছুন।'),
+ ck(LB('2 columns','২ কলাম'),'One or two columns, small or large text — everything is adjustable.','এক বা দুই কলাম, ছোট বা বড় লেখা — সবই বদলানো যায়।'),
+ ck(LB('Large','বড়')),
+ hl(LB('Preview','প্রিভিউ'),'"Preview" shows the paper before printing.','"প্রিভিউ" ছাপার আগে কাগজ দেখায়।'),
+ hl(LB('Download','ডাউনলোড'),'"Download" saves it as a file you can print anywhere.','"ডাউনলোড" ফাইল হিসেবে রাখে, যেকোনো জায়গায় ছাপা যায়।'),
+ ck(LBS('Close','বন্ধ'),null,null,600),
+ ck(LT('Preview'),'"Preview" plays the quiz as a student sees it, without saving anything.','"প্রিভিউ" ছাত্র যেভাবে দেখে সেভাবে কুইজ চালায়, কিছু সংরক্ষণ করে না।',1000),
+ ck({s:'.qv label.qo',i:1},'Pick an answer, just like a student.','ছাত্রের মতো একটি উত্তর বাছুন।',900),
+ ck(function(){var a=[].slice.call(document.querySelectorAll('.qv button.q-btn.big')).filter(dmVis);return a[a.length-1]||null;},'"Submit" shows the score screen the student would see.','"Submit" চাপলে ছাত্র যে স্কোর-স্ক্রিন দেখে সেটি আসে।',1300),
+ ck(function(){var a=[].slice.call(document.querySelectorAll('.qv button')).filter(function(b){return dmVis(b)&&/\u2039/.test(b.innerText||'');});return a[a.length-1]||null;},'Close the preview when you are done.','দেখা শেষ হলে প্রিভিউ বন্ধ করুন।'),
+ hl(LT('Scan OMR'),'"Scan OMR" reads a photo of printed answer sheets and gives marks. It needs your camera, so we only point at it here.','"Scan OMR" ছাপা উত্তরপত্রের ছবি পড়ে নম্বর দেয়। ক্যামেরা লাগে, তাই এখানে শুধু দেখিয়ে দিচ্ছি।'),
+ hl(LT('More'),'"More" has duplicate, delete and other extras.','"More"-এ কপি, মুছে ফেলা ও আরও কিছু কাজ আছে।'),
+ {k:'fn',fn:dmShut}]),
+C('dt5b','🧩','Build a quiz step by step','ধাপে ধাপে কুইজ বানানো','Title, questions, options, answer, save','শিরোনাম, প্রশ্ন, অপশন, উত্তর, সংরক্ষণ','t8','studio',[
+ gp('studio'),
+ {k:'fn',fn:function(){return new Promise(function(r){setTimeout(r,DM&&DM.fast?1300:200);});}},
+ sy('Let us build a small quiz from nothing.','চলুন একদম শুরু থেকে একটি ছোট কুইজ বানাই।'),
+ ck(LB('New quiz'),'Tap "New quiz".','"নতুন কুইজ" চাপুন।',1200),
+ ty('.qs-ov .qc input.q-in:not([type=radio]):not([type=number]):not([type=checkbox]):not([type=file])','Science — Chapter 1','বিজ্ঞান — প্রথম অধ্যায়','Give the quiz a title.','কুইজের একটি শিরোনাম দিন।'),
+ ck(LBC('Class test','ক্লাস টেস্ট'),'Quick setup: Practice quiz, Class test or Strict exam sets time and rules in one tap.','কুইক সেটআপ: প্র্যাকটিস, ক্লাস টেস্ট বা কড়া পরীক্ষা — এক ট্যাপে সময় ও নিয়ম ঠিক হয়।'),
+ ck(LBC('Questions'),'Now open the Questions tab.','এবার প্রশ্ন ট্যাবে যান।',700),
+ ck(LB('+ Question'),'Add a question.','একটি প্রশ্ন যোগ করুন।',900),
+ ck(LBC('Write a question'),'Choose "Write a question" to type it yourself. (The other choices use text, AI or ready patterns.)','"Write a question" বেছে নিজে লিখুন। (বাকি পথগুলো লেখা, AI বা তৈরি ছাঁচ থেকে প্রশ্ন বানায়।)',900),
+ ty(LQ('textarea',0),'Which gas do plants take in?','উদ্ভিদ কোন গ্যাস গ্রহণ করে?','Type the question.','প্রশ্নটি লিখুন।'),
+ ty(LQ('input.q-in:not([type=radio]):not([type=number]):not([type=checkbox]):not([type=file])',0),'Carbon dioxide','কার্বন ডাই-অক্সাইড','Type the first option.','প্রথম অপশন লিখুন।'),
+ ty(LQ('input.q-in:not([type=radio]):not([type=number]):not([type=checkbox]):not([type=file])',1),'Oxygen','অক্সিজেন','The second option.','দ্বিতীয় অপশন।'),
+ ck(LB('+ Option'),'Need more choices? Add another option.','আরও অপশন লাগলে আরেকটি যোগ করুন।',700),
+ ty(LQ('input.q-in:not([type=radio]):not([type=number]):not([type=checkbox]):not([type=file])',2),'Nitrogen','নাইট্রোজেন','The third option.','তৃতীয় অপশন।'),
+ ck(LQ('input[type=radio]',0),'Tick the round button of the correct option.','সঠিক অপশনের গোল বোতামটি টিক দিন।'),
+ ty(LQ('input[type=number]',0),'2','২','Marks for this question.','এই প্রশ্নের নম্বর।'),
+ ty(LQ('input.q-in:not([type=radio]):not([type=number]):not([type=checkbox]):not([type=file])',-1),'Plants use carbon dioxide for photosynthesis.','উদ্ভিদ সালোকসংশ্লেষণে কার্বন ডাই-অক্সাইড ব্যবহার করে।','Add an explanation students see after answering (optional).','উত্তর দেওয়ার পর ছাত্রদের জন্য ব্যাখ্যা লিখুন (ঐচ্ছিক)।'),
+ hl(LB('Duplicate'),'Duplicate copies a question; ↑ ↓ move it; Delete removes it.','"Duplicate" প্রশ্ন কপি করে; ↑ ↓ সরায়; "Delete" মুছে ফেলে।'),
+ ck(LBC('Preview'),'"Preview" tries the quiz before you save.','"প্রিভিউ" সংরক্ষণের আগে কুইজ চালিয়ে দেখায়।',1000),
+ ck(function(){var a=[].slice.call(document.querySelectorAll('.qv button')).filter(function(b){return dmVis(b)&&/\u2039/.test(b.innerText||'');});return a[a.length-1]||null;},null,null,600),
+ ck(LB('Save','সংরক্ষণ'),'"Save" stores the quiz and gives it an Exam Code. (In this demo nothing is really stored.)','"Save" কুইজ রাখে ও একটি এক্সাম কোড দেয়। (এই ডেমোতে আসলে কিছু সংরক্ষিত হয় না।)',1400),
+ {k:'fn',fn:dmShut}]),
+C('dt5c','✨','Smart paste and AI prompts','স্মার্ট পেস্ট ও AI প্রম্পট','Paste questions, copy a prompt','প্রশ্ন পেস্ট করা, প্রম্পট কপি করা','t8','studio',[
+ gp('studio'),
+ {k:'fn',fn:function(){return new Promise(function(r){setTimeout(r,DM&&DM.fast?1300:200);});}},
+ sy('You can make a whole quiz from text you already have.','আপনার হাতে থাকা লেখা থেকেই পুরো কুইজ বানানো যায়।'),
+ ck(LB('Smart paste'),'Open Smart paste.','স্মার্ট পেস্ট খুলুন।',1000),
+ hl(LN(2),'Copy a prompt, paste it into Claude or ChatGPT with your topic, and copy the answer back here.','একটি প্রম্পট কপি করে Claude বা ChatGPT-তে আপনার বিষয়সহ পেস্ট করুন, উত্তরটি এখানে ফেরত আনুন।'),
+ ck(LN(2),null,null,900),
+ hl(LN(1),'Or scan a photo or PDF of a question paper.','অথবা প্রশ্নপত্রের ছবি বা PDF স্ক্যান করুন।'),
+ hl(LN(4),'A Word file works too.','Word ফাইলও চলে।'),
+ ty('.qshade textarea','1. Capital of Bangladesh?\nA) Dhaka\nB) Delhi\nC) Dili\nAnswer: A\n\n2. 2 + 3 = ?\nA) 4\nB) 5\nC) 6\nAnswer: B\n\n3. Largest mangrove forest?\nA) Sundarbans\nB) Madhupur\nC) Lawachara\nAnswer: A','১. বাংলাদেশের রাজধানী কোথায়?\nক) চট্টগ্রাম\nখ) ঢাকা\nগ) খুলনা\nউত্তর: খ\n\n২. ২ + ৩ = কত?\nক) ৪\nখ) ৫\nগ) ৬\nউত্তর: খ\n\n৩. বৃহত্তম ম্যানগ্রোভ বন কোনটি?\nক) সুন্দরবন\nখ) মধুপুর\nগ) লাউয়াছড়া\nউত্তর: ক','Paste the questions here, in any shape.','প্রশ্নগুলো যেকোনো আকারে এখানে পেস্ট করুন।'),
+ ck(LN(-1),'"Read questions": the app finds each question, its options and the answer.','"Read questions": অ্যাপ প্রতিটি প্রশ্ন, অপশন ও উত্তর খুঁজে নেয়।',1600),
+ sy('You can fix anything before adding the questions to the quiz.','কুইজে যোগ করার আগে সবকিছু ঠিক করে নেওয়া যায়।'),
+ {k:'fn',fn:dmShut},
+ gp('studio'),
+ ck(LB('Prompts'),'"Prompts" lists ready instructions for the AI.','"Prompts"-এ AI-এর জন্য তৈরি নির্দেশগুলো আছে।',1000),
+ hl(LBC('Copy prompt','প্রম্পট কপি'),'Each one has a Copy button. Paste it into your AI chat and add your topic.','প্রতিটির একটি Copy বাটন আছে। AI-চ্যাটে পেস্ট করে আপনার বিষয় যোগ করুন।'),
+ ck(LBC('Copy prompt','প্রম্পট কপি'),null,null,900),
+ {k:'fn',fn:dmShut}]),
+C('dt6','📘','Give homework','হোমওয়ার্ক দিন','Title, details and a due date','শিরোনাম, বিবরণ ও শেষ তারিখ','t6','homework',[
+ gp('homework'),
+ sy('Homework reaches every student of the class you choose.','যে শ্রেণি বাছবেন, তার সব ছাত্র হোমওয়ার্ক পাবে।'),
+ pk(Sl(0),1,'Pick the class.','শ্রেণি বাছুন।'),
+ ty(I(0),'Math exercise 4 — page 52','গণিত অনুশীলনী ৪ — পৃষ্ঠা ৫২','Type a short title.','একটি ছোট শিরোনাম লিখুন।'),
+ ty(I(1),'Solve all the sums and show your steps.','সবগুলো অঙ্ক সমাধান করুন, ধাপগুলো দেখান।','Details are optional but help students.','বিবরণ ঐচ্ছিক, তবে ছাত্রদের কাজে লাগে।'),
+ dt(Q('input[type=date]'),dayPlus(3),'Set the due date.','শেষ তারিখ ঠিক করুন।'),
+ ck(B('Post homework','হোমওয়ার্ক দিন'),'Tap Post. Students see it on their Homework page and as a notice.','"দিন" ট্যাপ করুন। ছাত্ররা হোমওয়ার্ক পেজ ও নোটিশে দেখবে।')]),
+C('dt7','📂','Upload study files and video lectures','পড়ার ফাইল ও ভিডিও লেকচার','Drive links, YouTube, HTML','ড্রাইভ লিংক, ইউটিউব, HTML','','upmats',[
+ gp('upmats'),
+ sy('Share notes, books and video lectures with your students here.','নোট, বই ও ভিডিও লেকচার এখান থেকে ছাত্রদের সাথে শেয়ার করুন।'),
+ ck(B('Drive link','ড্রাইভ লিংক'),'Drive link: upload the file to Google Drive, share it, and paste the link.','ড্রাইভ লিংক: ফাইল Google Drive-এ তুলে শেয়ার করুন, লিংকটি পেস্ট করুন।'),
+ ty(I(0),'https://drive.google.com/file/d/demo/view','https://drive.google.com/file/d/demo/view','Paste the link you copied.','কপি করা লিংকটি পেস্ট করুন।'),
+ ty(I(1),'Chapter 4 notes','চতুর্থ অধ্যায়ের নোট','Give it a clear title.','একটি স্পষ্ট নাম দিন।'),
+ ck(B('YouTube','ইউটিউব'),'For a video lecture choose YouTube and paste the video link — students watch it inside the app.','ভিডিও লেকচারের জন্য ইউটিউব বেছে ভিডিওর লিংক পেস্ট করুন — ছাত্ররা অ্যাপের ভেতরেই দেখবে।'),
+ ty(I(0),'https://www.youtube.com/watch?v=demo','https://www.youtube.com/watch?v=demo','Paste the YouTube link.','ইউটিউবের লিংক পেস্ট করুন।'),
+ hl(B('HTML file','HTML ফাইল'),'An HTML study page made in Quiz Studio can be shared the same way.','কুইজ স্টুডিওতে বানানো HTML পড়ার পেজও একইভাবে শেয়ার করা যায়।'),
+ hl(T('Audience','যাদের জন্য প্রযোজ্য'),'Audience: choose all classes or only some — only they will see it.','প্রাপক: সব শ্রেণি বা বাছাই করা শ্রেণি — শুধু তারাই দেখবে।'),
+ hl(B('Save and share','সংরক্ষণ ও শেয়ার করুন'),'Save and share — done. Students find it under "Study materials from teachers".','সংরক্ষণ ও শেয়ার — ব্যস। ছাত্ররা "শিক্ষকদের পড়ার সামগ্রী"-তে পাবে।')]),
+C('dt8','📢','Send a notice','নোটিশ পাঠান','Right audience, clear message','সঠিক প্রাপক, স্পষ্ট বার্তা','t7','notices',[
+ gp('compose'),
+ sy('A notice goes to students\' notice bell and, if you like, to WhatsApp.','নোটিশ ছাত্রদের নোটিশ-বেলে যায়, চাইলে হোয়াটসঅ্যাপেও।'),
+ pk(Sl(0),1,'Choose who receives it: everyone or one class.','কারা পাবে বেছে নিন: সবাই বা একটি শ্রেণি।'),
+ ty(Q('textarea'),'Tomorrow is a half-day. Please bring your fee receipt book.','আগামীকাল অর্ধদিবস। ফি-রসিদের বই সঙ্গে আনবেন।','Write the message in plain words.','বার্তাটি সহজ ভাষায় লিখুন।'),
+ hl(B('Send','পাঠান'),'Send — everyone in that audience is notified.','"পাঠান" চাপুন — ওই প্রাপকরা নোটিশ পাবেন।')]),
+C('dt9','🏆','Results, printing and guardian messages','ফল, প্রিন্ট ও অভিভাবক বার্তা','After you publish','প্রকাশের পরে','','results',[
+ gp('results'),
+ sy('Published results live here.','প্রকাশিত ফল এখানে থাকে।'),
+ ck(B('View','\u09A6\u09C7\u0996\u09C1\u09A8'),'Open a result to see ranks and every subject.','ফল খুলে র‍্যাংক ও প্রতিটি বিষয় দেখুন।'),
+ hl(B('Print','প্রিন্ট'),'From here you can print the merit list and report cards, or save them as PDF.','এখান থেকে মেধা তালিকা ও রিপোর্ট কার্ড প্রিন্ট বা PDF করা যায়।'),
+ gp('exams'),
+ hl(B('Message guardians','অভিভাবককে বার্তা'),'On a published exam, "Message guardians" opens a ready message for each parent — one tap to WhatsApp or SMS.','প্রকাশিত পরীক্ষায় "অভিভাবককে বার্তা" প্রতিটি অভিভাবকের জন্য তৈরি বার্তা খোলে — এক ট্যাপে হোয়াটসঅ্যাপ বা এসএমএস।')]),
+C('dt10','💳','Fee collection','ফি আদায়','Part payments and receipts','আংশিক পরিশোধ ও রসিদ','','fees',[
+ gp('fees'),
+ sy('If your institution uses fees, you collect them here.','আপনার প্রতিষ্ঠানে ফি চালু থাকলে এখান থেকেই আদায় করবেন।'),
+ hl(Q('input[type=month]'),'Pick the month.','মাস বাছুন।'),
+ ty(I(0),'Abrar','আবরার','Search a student by name, roll or class.','নাম, রোল বা শ্রেণি লিখে ছাত্র খুঁজুন।'),
+ sy('Open a student, enter the amount received — part payments are fine. A receipt is made automatically.','ছাত্র খুলে প্রাপ্ত টাকা লিখুন — আংশিক পরিশোধও চলে। রসিদ নিজে নিজে তৈরি হয়।')])
+);
+/* ---------------- STUDENT ---------------- */
+R.student.push(
+C('ds1','🏠','Your home and menu','আপনার হোম ও মেনু','Where to find everything','সবকিছু কোথায় পাবে','s1','home',[
+ gp('home'),
+ sy('Hi! Let us look around your student space together. Nothing here changes your real records.','হাই! চলো তোমার ছাত্র-স্পেসটা একসাথে ঘুরে দেখি। এখানে যা হবে তাতে তোমার আসল রেকর্ড বদলাবে না।'),
+ hl({v:'results'},'Results: your marks, grade and rank for every exam.','ফলাফল: প্রতিটি পরীক্ষায় তোমার নম্বর, গ্রেড ও র‍্যাংক।'),
+ hl({v:'mymats'},'Study materials: files and video lectures your teachers shared.','পড়ার সামগ্রী: শিক্ষকদের দেওয়া ফাইল ও ভিডিও লেকচার।'),
+ hl({v:'myatt'},'My attendance: how many days you were present.','আমার হাজিরা: কত দিন উপস্থিত ছিলে।'),
+ hl({v:'myhw'},'Homework: what to do and by when.','হোমওয়ার্ক: কী করতে হবে ও কবির মধ্যে।'),
+ hl({v:'join'},'Quizzes: take quizzes and exams here.','কুইজ: এখানে কুইজ ও পরীক্ষা দেবে।'),
+ hl({v:'progress'},'My progress: find the subject that needs more work.','আমার অগ্রগতি: কোন বিষয়ে আরও মনোযোগ লাগবে তা দেখো।')]),
+C('ds2','🎯','Take a quiz or exam','কুইজ বা পরীক্ষা দাও','Step by step with a demo exam','ডেমো পরীক্ষা দিয়ে ধাপে ধাপে','s2','join',[
+ gp('join'),
+ sy('Quizzes your teacher published appear here.','শিক্ষকের দেওয়া কুইজগুলো এখানে দেখা যায়।'),
+ hl(B('Start quiz','কুইজ শুরু করুন'),'Tap "Start quiz" to begin. You can also open a link or QR your teacher gave you.','"কুইজ শুরু" চাপলে শুরু হবে। শিক্ষকের দেওয়া লিংক বা QR খুলেও শুরু করা যায়।'),
+ gp('tutorial',{id:'s2'}),
+ sy('Here is a demo exam with three questions.','এই যে তিন প্রশ্নের একটি ডেমো পরীক্ষা।'),
+ ck({s:'input[type=radio]',i:1},'Read the question, then tap one option. The answer locks as soon as you choose.','প্রশ্ন পড়ে একটি অপশন ট্যাপ করো। বাছামাত্র উত্তর লক হয়ে যায়।'),
+ ck({s:'input[type=radio]',i:3},'Second question.','দ্বিতীয় প্রশ্ন।'),
+ ck({s:'input[type=radio]',i:6},'Third question.','তৃতীয় প্রশ্ন।'),
+ hl('.tut-fb','At the end you see your score and the right answers.','শেষে তোমার স্কোর ও সঠিক উত্তরগুলো দেখা যায়।')]),
+C('ds3','📘','Homework','হোমওয়ার্ক','Read it, do it, hand it in on time','পড়ো, করো, সময়ে জমা দাও','s4','myhw',[
+ gp('myhw'),
+ sy('Your teacher\'s homework appears here with the subject and the due date.','শিক্ষকের দেওয়া হোমওয়ার্ক বিষয় ও শেষ তারিখসহ এখানে দেখা যায়।'),
+ hl(Q('.qt, .pcr, .mrow, .rs-tile, .qsec, .ei, .qm'),'Open one: read the title and the details carefully.','একটি খোলো: শিরোনাম ও বিবরণ মন দিয়ে পড়ো।'),
+ sy('Do it in your notebook, and hand it in before the due date. Overdue work is marked in red.','খাতায় করো এবং শেষ তারিখের আগে জমা দাও। সময় পেরিয়ে গেলে লাল চিহ্ন দেখাবে।')]),
+C('ds4','📂','Read files and watch video lectures','ফাইল পড়ো ও ভিডিও লেকচার দেখো','Study materials from teachers','শিক্ষকদের পড়ার সামগ্রী','','mymats',[
+ gp('mymats'),
+ sy('Everything your teachers uploaded is here.','শিক্ষকরা যা আপলোড করেছেন সব এখানে।'),
+ pk(Sl(0),1,'Pick a subject or folder with the app\'s own picker.','অ্যাপের নিজস্ব পিকার দিয়ে বিষয় বা ফোল্ডার বাছো।'),
+ pk(Sl(1),1,'You can also filter by teacher.','শিক্ষক অনুযায়ীও ছাঁকতে পারো।'),
+ hl(Q('.mrow, .qt, .ei'),'Tap a file to read it. A video opens inside the app and plays there.','ফাইলে ট্যাপ করলে পড়া যায়। ভিডিও অ্যাপের ভেতরেই খুলে চলে।')]),
+C('ds5','🏆','See results and get your result card','ফল দেখো ও রেজাল্ট কার্ড নাও','Download or print','ডাউনলোড বা প্রিন্ট','','results',[
+ gp('results'),
+ sy('Published results appear here.','প্রকাশিত ফল এখানে আসে।'),
+ ck(B('View','দেখো'),'Tap View to open the result.','ফল খুলতে "দেখুন" চাপো।',1200),
+ ck(B('Preview','প্রিভিউ'),'See your marks, grade and rank, and open the result card.','নম্বর, গ্রেড ও র‍্যাংক দেখো এবং রেজাল্ট কার্ড খোলো।',1200),
+ hl(B('Download PDF','PDF ডাউনলোড'),'Download your result card as a PDF to keep or share.','রেজাল্ট কার্ড PDF হিসেবে ডাউনলোড করে রাখো বা শেয়ার করো।'),
+ hl(B('Image','ছবি'),'Or save it as an image to send on your phone.','অথবা ছবি হিসেবে সেভ করে ফোনে পাঠাও।'),
+ hl(B('Share','শেয়ার'),'Share the card with your parents straight from here.','এখান থেকেই কার্ডটি অভিভাবককে শেয়ার করো।'),
+ hl(B('Close','বন্ধ'),'Close the card when you are done.','দেখা শেষ হলে কার্ড বন্ধ করো।')]),
+C('ds6','📈','My progress and attendance','আমার অগ্রগতি ও হাজিরা','Find what needs more work','কোথায় বেশি মনোযোগ লাগবে','s3','progress',[
+ gp('progress'),
+ sy('This page compares your exams and shows your weak subjects.','এই পেজে পরীক্ষাগুলোর তুলনা ও তোমার দুর্বল বিষয় দেখা যায়।'),
+ hl(Q('.qt, .pcr, .mrow, .rs-tile, .qsec, .ei, .qm'),'A subject below 60 percent is flagged. Revise that one first.','৬০%-এর নিচের বিষয়ে চিহ্ন থাকে। আগে সেটি রিভিশন দাও।'),
+ gp('myatt'),
+ sy('Your attendance percentage lives here. Aim to stay high.','তোমার হাজিরার শতকরা হার এখানে। এটি ভালো রাখার চেষ্টা করো।')]),
+C('ds7','💳','Fees and receipts','ফি ও রসিদ','Know the due date','শেষ তারিখ জেনে রাখো','s5','myfees',[
+ gp('myfees'),
+ sy('Your monthly fee, what you paid and what is due.','তোমার মাসিক ফি, কত দিয়েছ আর কত বাকি।'),
+ hl(B('Receipt','রসিদ'),'Tap Receipt to see or save the receipt of a payment.','রসিদে ট্যাপ করে পরিশোধের রসিদ দেখো বা সংরক্ষণ করো।'),
+ sy('If a fee stays unpaid after the due day, your institution may pause quizzes and results until it is paid.','নির্ধারিত দিনের পরও ফি বাকি থাকলে পরিশোধ না হওয়া পর্যন্ত প্রতিষ্ঠান কুইজ ও ফল বন্ধ রাখতে পারে।')]),
+C('ds8','💬','Contact teachers, notices and solutions','শিক্ষকদের সাথে যোগাযোগ, নোটিশ ও সমাধান','Stay in touch','যোগাযোগ রাখো','','mytch',[
+ gp('mytch'),
+ sy('Find a teacher and message them on WhatsApp from here.','এখান থেকে শিক্ষককে খুঁজে হোয়াটসঅ্যাপে বার্তা পাঠাতে পারো।'),
+ gp('notices'),
+ sy('Notices from teachers and your institution arrive here. The bell shows new ones.','শিক্ষক ও প্রতিষ্ঠানের নোটিশ এখানে আসে। নতুন হলে বেলে চিহ্ন দেখায়।'),
+ gp('omrsol'),
+ sy('After an OMR exam, your solution sheet shows which answers were right.','OMR পরীক্ষার পর সমাধান-শিটে দেখা যায় কোন উত্তর ঠিক ছিল।')])
+);
+/* ---------------- HEAD ---------------- */
+R.head.push(
+C('dh1','🏫','Your overview','আপনার ওভারভিউ','The head\'s dashboard','প্রতিষ্ঠান প্রধানের ড্যাশবোর্ড','','hdash',[
+ gp('hdash'),
+ sy('This is your institution at a glance. Nothing here is saved in the demo.','এটি আপনার প্রতিষ্ঠানের এক নজর। ডেমোতে কিছুই সংরক্ষিত হয় না।'),
+ hl(Q('.qt, .pcr, .mrow, .rs-tile, .qsec, .ei, .qm'),'Cards show students, teachers, today\'s attendance and pending approvals.','কার্ডগুলোতে ছাত্র, শিক্ষক, আজকের হাজিরা ও অপেক্ষমাণ অনুমোদন দেখা যায়।'),
+ hl({v:'hdash'},'Everything for the head lives in this menu group.','প্রধানের সব কাজ এই মেনু-গ্রুপে।'),
+ hl({v:'tutorial'},'Tutorial: watch or practise any lesson again.','টিউটোরিয়াল: যেকোনো পাঠ আবার দেখুন বা প্র্যাকটিস করুন।')]),
+C('dh2','👥','Students and teachers','ছাত্র ও শিক্ষক','Approve, search and edit','অনুমোদন, খোঁজা ও সম্পাদনা','','hstud',[
+ gp('hstud'),
+ sy('Here are all students of your institution.','এখানে আপনার প্রতিষ্ঠানের সব ছাত্র।'),
+ ty(I(0),'Abrar','আবরার','Search by name or roll.','নাম বা রোল দিয়ে খুঁজুন।'),
+ hl(Q('.qt, .pcr, .mrow, .rs-tile, .qsec, .ei, .qm'),'Open a student to change class or roll, or to see their profile.','ছাত্র খুলে শ্রেণি বা রোল বদলান, প্রোফাইল দেখুন।'),
+ gp('hteach'),
+ sy('Teachers of your institution are listed here with their phone numbers.','প্রতিষ্ঠানের শিক্ষকরা ফোন নম্বরসহ এখানে।')]),
+C('dh3','📧','Approve people and pre-approve emails','অনুমোদন ও আগাম-অনুমোদন','Paste a whole list at once','একসাথে পুরো তালিকা পেস্ট','h1','prea',[
+ gp('prea'),
+ sy('New sign-ups wait for approval. Pre-approving an email lets that person in automatically.','নতুন রেজিস্ট্রেশন অনুমোদনের অপেক্ষায় থাকে। ইমেইল আগাম-অনুমোদন করলে ওই ব্যক্তি নিজে থেকেই ঢুকতে পারে।'),
+ ty(I(0),'rahim.student@example.com','rahim.student@example.com','Type one email…','একটি ইমেইল লিখুন…'),
+ pk(Sl(0),1,'Choose the role (student or teacher).','ভূমিকা বাছুন (ছাত্র বা শিক্ষক)।'),
+ pk(Sl(1),1,'And the class.','এবং শ্রেণি।'),
+ ty(Q('textarea'),'sumi.student@example.com\nkarim.student@example.com\nnila.student@example.com','sumi.student@example.com\nkarim.student@example.com\nnila.student@example.com','…or paste a whole list in the bulk box — one email per line.','…অথবা বাল্ক বাক্সে পুরো তালিকা পেস্ট করুন — প্রতি লাইনে একটি ইমেইল।')]),
+C('dh4','🎓','Year-end promotion','বছর শেষে উত্তীর্ণকরণ','Move classes up','ক্লাস উপরে তোলা','h2','promote',[
+ gp('promote'),
+ sy('At the end of the year, promote a whole class in a few taps.','বছর শেষে কয়েকটি ট্যাপেই পুরো শ্রেণি উত্তীর্ণ করুন।'),
+ hl(Q('.qt, .pcr, .mrow, .rs-tile, .qsec, .ei, .qm'),'Pick the class. Rolls are reassigned automatically.','শ্রেণি বাছুন। রোল নিজে নিজে নতুন করে বসে।'),
+ sy('Students who should stay behind can be left out before you confirm.','যাদের উত্তীর্ণ করবেন না, নিশ্চিত করার আগে তাদের বাদ রাখুন।')]),
+C('dh5','💳','Fees','ফি','Collect and follow up','আদায় ও ফলো-আপ','h3','fees',[
+ gp('fees'),
+ hl(Q('input[type=month]'),'Pick the month to see who paid and who owes.','কে দিয়েছে আর কার বাকি তা দেখতে মাস বাছুন।'),
+ ty(I(0),'Abrar','আবরার','Search a student.','ছাত্র খুঁজুন।'),
+ sy('Record a payment (part payments are fine) and a receipt is made. You can also add a discount or a fine.','পরিশোধ লিখুন (আংশিকও চলে), রসিদ তৈরি হবে। ছাড় বা জরিমানাও যোগ করা যায়।')]),
+C('dh6','📊','Trends and the monthly summary','ট্রেন্ড ও মাসিক সারসংক্ষেপ','Spot the weak month','দুর্বল মাস চিনুন','h4','trends',[
+ gp('trends'),
+ hl(Q('.qt, .pcr, .mrow, .rs-tile, .qsec, .ei, .qm'),'Charts show attendance, results and fees month by month.','চার্টে মাসে মাসে উপস্থিতি, ফল ও ফি দেখা যায়।'),
+ gp('monthly'),
+ sy('The Monthly summary gives this month\'s attendance, results and who still owes fees — handy for a staff meeting.','মাসিক সারসংক্ষেপে এই মাসের উপস্থিতি, ফল ও কার ফি বাকি তা আছে — স্টাফ মিটিংয়ে কাজে লাগে।')]),
+C('dh7','📢','Notices and birthdays','নোটিশ ও জন্মদিন','Reach everyone','সবার কাছে পৌঁছান','h5','notices',[
+ gp('compose'),
+ pk(Sl(0),1,'Choose the audience.','প্রাপক বাছুন।'),
+ ty(Q('textarea'),'School is closed on Thursday for the annual sports.','বৃহস্পতিবার বার্ষিক ক্রীড়া উপলক্ষে স্কুল বন্ধ।','Write the notice.','নোটিশটি লিখুন।'),
+ gp('bday'),
+ sy('Birthdays today and soon. You can send a wish in one tap.','আজকের ও আসন্ন জন্মদিন। এক ট্যাপে শুভেচ্ছা পাঠানো যায়।')]),
+C('dh8','💬','Chat with the master and other heads','মাস্টার ও অন্য প্রধানদের সাথে চ্যাট','Direct and group messages','সরাসরি ও গ্রুপ বার্তা','','chat',[
+ gp('chat'),
+ sy('Message the master or other heads inside the app. WhatsApp is still there too.','অ্যাপের ভেতরেই মাস্টার বা অন্য প্রধানদের বার্তা পাঠান। হোয়াটসঅ্যাপও থাকছে।'),
+ hl(B('New message','নতুন বার্তা'),'"New message" opens a one-to-one chat.','"নতুন বার্তা" একজনের সাথে চ্যাট খোলে।'),
+ hl(B('New group','নতুন গ্রুপ'),'"New group": name it and tick the people you want.','"নতুন গ্রুপ": নাম দিয়ে যাদের চান তাদের টিক দিন।')]),
+C('dh9','🛠️','Institution setup, history and audit','প্রতিষ্ঠান সেটআপ, ইতিহাস ও অডিট','Keep things in order','সব গুছিয়ে রাখুন','','isetup',[
+ gp('isetup'),
+ sy('Set your institution\'s name, address, logo and signature here. They appear on result cards and receipts.','প্রতিষ্ঠানের নাম, ঠিকানা, লোগো ও স্বাক্ষর এখানে দিন। এগুলো রেজাল্ট কার্ড ও রসিদে ছাপা হয়।'),
+ gp('chlog'),
+ sy('Change history shows who changed which student or marks, and when.','পরিবর্তনের ইতিহাসে দেখা যায় কে কখন কোন ছাত্র বা নম্বর বদলেছেন।'),
+ gp('auditlog'),
+ sy('The audit log lists important actions — useful if something looks wrong.','অডিট লগে গুরুত্বপূর্ণ কাজের তালিকা — কিছু ভুল মনে হলে কাজে লাগে।')]),
+C('dh10','📝','Exams, marks and attendance as head','প্রধান হিসেবে পরীক্ষা, নম্বর ও হাজিরা','You can do what teachers do','শিক্ষকের সব কাজই করা যায়','t3','exams',[
+ gp('exams'),
+ sy('You can create exams, enter marks and publish results, just like a teacher.','শিক্ষকের মতোই আপনি পরীক্ষা বানাতে, নম্বর দিতে ও ফল প্রকাশ করতে পারেন।'),
+ hl(B('New exam','নতুন পরীক্ষা'),'Create an exam here.','এখানে পরীক্ষা তৈরি করুন।'),
+ gp('attend'),
+ sy('And take or review attendance for any class of your institution.','প্রতিষ্ঠানের যেকোনো শ্রেণির হাজিরা নিতে বা দেখতে পারেন।')])
+);
+/* ---------------- MASTER ---------------- */
+R.admin.push(
+C('da1','🧭','Master overview','মাস্টার ওভারভিউ','How to run everything','সবকিছু কীভাবে চালাবেন','a1','adash',[
+ gp('adash'),
+ sy('You are the master. You see every institution, and you decide which features exist for everyone.','আপনি মাস্টার। আপনি সব প্রতিষ্ঠান দেখেন এবং ঠিক করেন সবার জন্য কোন ফিচার থাকবে।'),
+ hl(Q('.qt, .pcr, .mrow, .rs-tile, .qsec, .ei, .qm'),'The dashboard shows totals and what needs your attention.','ড্যাশবোর্ডে মোট সংখ্যা ও আপনার নজরের বিষয়গুলো দেখা যায়।'),
+ hl({v:'approvals'},'Approvals: new people wait here for you.','অনুমোদন: নতুন মানুষ এখানে আপনার অপেক্ষায়।'),
+ hl({v:'msettings'},'Master settings: the switches for every feature.','মাস্টার সেটিংস: প্রতিটি ফিচারের সুইচ।')]),
+C('da2','✅','Approve people','মানুষদের অনুমোদন','Roll and ID numbers','রোল ও আইডি নম্বর','','approvals',[
+ gp('approvals'),
+ sy('Each new student or teacher appears here. Check the details, optionally set a roll or ID number, and approve.','প্রতিটি নতুন ছাত্র বা শিক্ষক এখানে আসে। তথ্য দেখে, চাইলে রোল বা আইডি দিয়ে অনুমোদন করুন।'),
+ hl(Q('input'),'Leave the roll empty and the app assigns the next free number.','রোল ফাঁকা রাখলে অ্যাপ পরের ফাঁকা নম্বর নিজেই দেয়।')]),
+C('da3','🎚️','Master switches','মাস্টার সুইচ','Turn any feature on or off for everyone','যেকোনো ফিচার সবার জন্য চালু/বন্ধ','a1','msettings',[
+ gp('msettings'),
+ sy('Every feature has a switch. Off means the feature, its menu item and its buttons disappear for everyone — nobody will even know it existed. Your data is kept.','প্রতিটি ফিচারের একটি সুইচ আছে। বন্ধ করলে ফিচার, তার মেনু ও বাটন সবার কাছ থেকে উধাও — কেউ জানতেই পারবে না। আপনার ডেটা থাকে।'),
+ hl(Q('.qsec'),'Switches are grouped: daily school work, quizzes and study, communication, learning help.','সুইচগুলো গোছানো: দৈনন্দিন কাজ, কুইজ ও পড়াশোনা, যোগাযোগ, শেখার সহায়তা।'),
+ ck(Q('.ms-row'),'Tap a switch…','একটি সুইচে ট্যাপ করুন…'),
+ {k:'fn',fn:async function(){await dmSleep(500);var c=document.getElementById('capCode'),i=document.getElementById('capIn');if(c&&i){DM.cap.style.display='block';dmCap(['Every change asks for a captcha first, so a stray tap can never switch something off. Type the code…','প্রতিটি পরিবর্তনের আগে ক্যাপচা চায়, তাই ভুল ট্যাপে কিছু বন্ধ হবে না। কোডটি লিখুন…'],'low');dmMove(i);await dmSleep(1600);await dmTypeInto(i,c.textContent);await dmSleep(700);var ok=document.getElementById('capOk');if(ok){dmMove(ok);await dmSleep(500);ok.click();}await dmSleep(900);}}},
+ sy('(In this demo nothing is saved.) Tutorial can go to everyone, or only to people you select.','(এই ডেমোতে কিছুই সংরক্ষিত হয় না।) টিউটোরিয়াল সবাইকে বা শুধু বাছাই করা মানুষকে দেওয়া যায়।'),
+ hl(T('Learning help','শেখার সহায়তা'),'Under Learning help you choose who gets the tutorial.','"শেখার সহায়তা"-য় ঠিক করুন কারা টিউটোরিয়াল পাবে।')]),
+C('da4','👁️','View as a teacher or student','শিক্ষক/ছাত্র হিসেবে দেখুন','Simulation and Real mode','সিমুলেশন ও রিয়েল মোড','','viewas',[
+ gp('viewas'),
+ sy('See the app exactly as a teacher or student sees it.','শিক্ষক বা ছাত্র যেমন দেখে, অ্যাপটি ঠিক তেমন দেখুন।'),
+ ty(I(0),'Abrar','আবরার','Search the person.','ব্যক্তিকে খুঁজুন।'),
+ hl(Q('.qt, .pcr, .mrow, .rs-tile, .qsec, .ei, .qm'),'Two buttons per person.','প্রতিজনের জন্য দুটি বাটন।'),
+ sy('Simulation is view-only: nothing can be changed. Real mode saves what you do as if that person did it, and every action is logged under your name.','সিমুলেশন শুধু দেখার: কিছু বদলানো যায় না। রিয়েল মোডে আপনি যা করবেন তা ওই ব্যক্তির করা হিসেবে সংরক্ষিত হয়, আর প্রতিটি কাজ আপনার নামে লগ হয়।')]),
+C('da5','🏛️','Institutions, heads and fees','প্রতিষ্ঠান, প্রধান ও ফি','Set up a new institution','নতুন প্রতিষ্ঠান সাজানো','','insts',[
+ gp('insts'),
+ sy('Add each institution here and appoint its head. The head then manages their own people.','এখানে প্রতিটি প্রতিষ্ঠান যোগ করে তার প্রধান ঠিক করুন। প্রধান নিজের মানুষদের দেখভাল করবেন।'),
+ gp('fees'),
+ sy('Fees: turn the whole fee system on or off in Master settings, and see all institutions here.','ফি: পুরো ফি সিস্টেম মাস্টার সেটিংসে চালু/বন্ধ করুন, আর সব প্রতিষ্ঠানের ফি এখানে দেখুন।'),
+ gp('trends'),
+ sy('Trends compare institutions month by month.','ট্রেন্ডে মাসে মাসে প্রতিষ্ঠানগুলোর তুলনা হয়।')]),
+C('da6','💬','Chat with institution heads','প্রতিষ্ঠান প্রধানদের সাথে চ্যাট','Direct and group','সরাসরি ও গ্রুপ','','chat',[
+ gp('chat'),
+ sy('Message any head, or open a group chat for all heads — right inside the app.','অ্যাপের ভেতরেই যেকোনো প্রধানকে বার্তা পাঠান বা সব প্রধানের জন্য গ্রুপ চ্যাট খুলুন।'),
+ hl(B('New group','নতুন গ্রুপ'),'Create a group, name it, tick the heads.','গ্রুপ বানিয়ে নাম দিন, প্রধানদের টিক দিন।')]),
+C('da7','🛡️','Keep it safe: history, audit, errors, backup','নিরাপত্তা: ইতিহাস, অডিট, ত্রুটি, ব্যাকআপ','Your safety net','আপনার সুরক্ষা-জাল','a2','chlog',[
+ gp('chlog'),
+ sy('Change history: who changed what, and when.','পরিবর্তনের ইতিহাস: কে কখন কী বদলেছে।'),
+ gp('auditlog'),
+ sy('Audit log: important actions, including everything done in Real mode.','অডিট লগ: গুরুত্বপূর্ণ কাজ, রিয়েল মোডে করা সবকিছুসহ।'),
+ gp('errlog'),
+ sy('Error log: if the app has a problem on someone\'s phone, it is recorded here for you.','ত্রুটি লগ: কারও ফোনে অ্যাপে সমস্যা হলে এখানে লেখা থাকে।'),
+ gp('msettings'),
+ sy('Backup: download all data from Master settings regularly and keep a copy safe.','ব্যাকআপ: নিয়মিত মাস্টার সেটিংস থেকে সব ডেটা ডাউনলোড করে নিরাপদে রাখুন।')])
+);
+return R;}
+
+/* entry card on the Tutorial page */
+(function(){var o=V.tutorial;if(!o)return;V.tutorial=function(m,p){var r=o(m,p);try{if(p&&p.id)return r;dmCss();if(!DMR)DMR=dmBuild();var me=trole(),adm=me==='admin',rv=adm&&p&&p.r&&DMR[p.r]?p.r:me,reel=DMR[rv]||[],w=tst().w||{},n=reel.filter(function(c){return w[c.id];}).length;
+  var card=E('div',{class:'dm-card',id:'dmCard'},E('div',{style:'font:800 16px var(--f,system-ui);color:#312E81'},'▶ '+X('Watch the app teach you','অ্যাপ নিজে দেখিয়ে দেবে')),E('div',{class:'qm',style:'margin:4px 0 8px'},X('The app tours its own screens, types, taps and explains every step like a video. Nothing is saved. Afterwards you can practise.','অ্যাপ নিজেই তার পেজগুলো ঘুরে, টাইপ করে, ট্যাপ করে ভিডিওর মতো সব ধাপ বুঝিয়ে দেয়। কিছুই সংরক্ষিত হয় না। শেষে আপনি প্র্যাকটিস করতে পারবেন।')),
+   E('div',{style:'display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px'},E('span',null,X('Chapters watched','দেখা অধ্যায়')),E('span',null,dg(n)+' / '+dg(reel.length))),
+   bt(X('Play all','সব চালান'),function(){dmStart(rv,0);}));
+  reel.forEach(function(c,i){card.appendChild(E('button',{type:'button',class:'dm-ch'+(w[c.id]?' ok':''),onclick:function(){dmStart(rv,i);}},E('span',{style:'font-size:24px'},c.ic),E('span',{style:'flex:1'},E('b',null,dmT(c.t)),E('small',null,dmT(c.d))),E('b',{style:'color:'+(w[c.id]?'#0E7C5A':'#5B21B6')},w[c.id]?'✓':'▶')));});
+  m.insertBefore(card,m.children[1]||null);}catch(e){}return r;};})();
+window.IQ_DEMO={start:function(r,i,o){if(!DMR)DMR=dmBuild();dmStart(r,i||0,o);},reels:function(){if(!DMR)DMR=dmBuild();return DMR;},state:function(){return DM;},stop:function(){dmStop(true);}};
+
+/* ===== In-app pickers: choose lists, dates and months inside the app instead of the phone's own pop-ups ===== */
+(function(){if(window.__iqp)return;window.__iqp=1;
+var st=document.createElement('style');st.id='iqp-css';st.textContent=
+'button,input,select,textarea,option,optgroup{font-family:inherit}'+
+'select:not([multiple]):not([size]),input[type=date],input[type=month]{pointer-events:none}'+
+'.iqp-ov{position:fixed;inset:0;z-index:2147483470;background:rgba(20,22,50,.5);display:flex;align-items:flex-end;justify-content:center;animation:iqpf .18s ease}@keyframes iqpf{from{opacity:0}}'+
+'.iqp-sh{width:100%;max-width:520px;max-height:80vh;display:flex;flex-direction:column;background:#F4F0E8;border-radius:22px 22px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -18px 50px -12px rgba(20,20,60,.5);animation:iqpu .22s cubic-bezier(.22,.8,.24,1);font-family:var(--f,"Hind Siliguri","Instrument Sans",system-ui,sans-serif);color:#1B1F3B}@keyframes iqpu{from{transform:translateY(40px)}}'+
+'.iqp-h{display:flex;align-items:center;gap:8px;margin:2px 0 8px}.iqp-h b{flex:1;font-size:16px;color:#0B4F4A}.iqp-x{border:0;background:#E7E1D3;border-radius:10px;padding:6px 11px;font:700 13px inherit;color:#4A4F68;cursor:pointer}'+
+'.iqp-q{width:100%;box-sizing:border-box;padding:10px 12px;margin:0 0 8px;border:1px solid #D9D2C3;border-radius:12px;background:#fff;font-size:15px;pointer-events:auto}'+
+'.iqp-ls{overflow:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}'+
+'.iqp-opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 12px;margin:4px 0;border:1px solid #E2DCCD;border-radius:13px;background:#fff;font-size:15px;color:#1B1F3B;cursor:pointer}.iqp-opt.on{border-color:#5B3DF5;background:linear-gradient(135deg,#EEEBFF,#F6EFFF);font-weight:700;color:#3B2BB5}.iqp-opt.dis{opacity:.45}.iqp-opt i{margin-left:auto;font-style:normal;color:#5B3DF5;font-weight:800}'+
+'.iqp-g{font:800 11px inherit;letter-spacing:.07em;text-transform:uppercase;color:#80839A;margin:10px 4px 2px}'+
+'.iqp-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.iqp-cal .w{text-align:center;font:800 11px inherit;color:#80839A;padding:4px 0}'+
+'.iqp-d{aspect-ratio:1/1;border:1px solid transparent;border-radius:12px;background:#fff;font:600 15px inherit;color:#1B1F3B;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}.iqp-d.o{background:transparent;border-color:transparent;cursor:default}.iqp-d.t{border-color:#F2A93B}.iqp-d.on{background:linear-gradient(135deg,#4338A8,#7A4DE0);color:#fff;border-color:transparent}.iqp-d.dis{opacity:.3;cursor:default}'+
+'.iqp-nv{display:flex;align-items:center;gap:6px;margin-bottom:8px}.iqp-nv b{flex:1;text-align:center;font-size:16px}.iqp-nv button,.iqp-ft button{border:0;border-radius:11px;padding:9px 14px;font:700 14px inherit;background:#E7E1D3;color:#1B1F3B;cursor:pointer}.iqp-ft{display:flex;gap:8px;margin-top:10px}.iqp-ft button.p{background:linear-gradient(135deg,#4338A8,#7A4DE0);color:#fff}';
+document.head.appendChild(st);
+var lang=function(){try{return localStorage.getItem('iq.lang')==='bn'?'bn':'en';}catch(e){return 'en';}};
+var dgi=function(n){var s=String(n);if(lang()!=='bn')return s;return s.replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'.charAt(+d);});};
+var tx=function(en,bn){return lang()==='bn'?bn:en;};
+function el(t,a,k){var e=document.createElement(t),i;if(a)for(i in a){if(i==='onclick')e.onclick=a[i];else if(i==='text')e.textContent=a[i];else e.setAttribute(i,a[i]);}(k||[]).forEach(function(c){if(c)e.appendChild(typeof c==='string'?document.createTextNode(c):c);});return e;}
+function fire(inp){inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));}
+function sheet(title,body,extra){var ov=el('div',{class:'iqp-ov'}),sh=el('div',{class:'iqp-sh'});var x=el('button',{class:'iqp-x',type:'button',text:tx('Close','বন্ধ'),onclick:close});sh.appendChild(el('div',{class:'iqp-h'},[el('b',{text:title||''}),x]));if(extra)sh.appendChild(extra);sh.appendChild(body);ov.appendChild(sh);
+  ov.addEventListener('mousedown',function(e){if(e.target===ov)close();});function close(){ov.remove();document.removeEventListener('keydown',kd,true);}function kd(e){if(e.key==='Escape'){e.stopPropagation();close();}}document.addEventListener('keydown',kd,true);document.body.appendChild(ov);return {close:close,ov:ov};}
+function labelOf(s){try{var l=s.getAttribute('aria-label')||(s.id&&document.querySelector('label[for="'+s.id+'"]')&&document.querySelector('label[for="'+s.id+'"]').textContent);if(!l){var p=s.parentElement,lb=p&&p.querySelector('label');l=lb&&lb.textContent;}if(!l&&s.options&&s.options[0]&&!s.options[0].value)l=s.options[0].textContent;return (l||'').replace(/…$/,'').trim();}catch(e){return '';}}
+function openSelect(s){if(s.disabled||document.querySelector('.iqp-ov'))return;var ls=el('div',{class:'iqp-ls'}),q=null,sh;
+  var rows=[];[].slice.call(s.children).forEach(function(c){if(c.tagName==='OPTGROUP'){rows.push({g:c.label});[].slice.call(c.children).forEach(function(o){rows.push({o:o});});}else if(c.tagName==='OPTION')rows.push({o:c});});
+  var n=rows.filter(function(r){return r.o;}).length;
+  function paint(f){ls.innerHTML='';f=(f||'').toLowerCase();rows.forEach(function(r){if(r.g){if(!f)ls.appendChild(el('div',{class:'iqp-g',text:r.g}));return;}var o=r.o,t=o.textContent||'';if(f&&t.toLowerCase().indexOf(f)<0)return;var on=o.index===s.selectedIndex;
+    var b=el('button',{type:'button',class:'iqp-opt'+(on?' on':'')+(o.disabled?' dis':''),onclick:function(){if(o.disabled)return;s.selectedIndex=o.index;fire(s);sh.close();}},[el('span',{text:t||'—'}),on?el('i',{text:'✓'}):null]);ls.appendChild(b);});
+    if(!ls.children.length)ls.appendChild(el('div',{class:'iqp-g',text:tx('No match','কিছু মেলেনি')}));}
+  if(n>12){q=el('input',{class:'iqp-q',type:'search',placeholder:tx('Search…','খুঁজুন…')});q.addEventListener('input',function(){paint(q.value);});}
+  paint();sh=sheet(labelOf(s)||tx('Choose','বাছুন'),ls,q);setTimeout(function(){try{var on=ls.querySelector('.on');if(on)on.scrollIntoView({block:'center'});}catch(e){}},30);}
+function pad(n){return n<10?'0'+n:''+n;}
+function mnames(){try{var f=new Intl.DateTimeFormat(lang()==='bn'?'bn-BD':'en-GB',{month:'long'}),a=[],i;for(i=0;i<12;i++)a.push(f.format(new Date(2024,i,1)));return a;}catch(e){return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];}}
+function wnames(){return lang()==='bn'?['শনি','রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র']:['Sa','Su','Mo','Tu','We','Th','Fr'];}
+function openDate(inp){if(inp.disabled||inp.readOnly||document.querySelector('.iqp-ov'))return;var mode=inp.type,cur=inp.value||'',now=new Date(),y=now.getFullYear(),m=now.getMonth(),sel=null,sh,box=el('div'),title=el('b',{class:'t'}),mn=inp.min||'',mx=inp.max||'';
+  if(cur){var p=cur.split('-');y=+p[0];m=(+p[1]||1)-1;if(mode==='date'&&p[2])sel=cur;}
+  var MN=mnames();
+  function ok(v){return (!mn||v>=mn)&&(!mx||v<=mx);}
+  function draw(){box.innerHTML='';
+    var nav=el('div',{class:'iqp-nv'},[el('button',{type:'button',text:'‹',onclick:function(){if(mode==='month')y--;else{m--;if(m<0){m=11;y--;}}draw();}}),el('b',{text:mode==='month'?dgi(y):MN[m]+' '+dgi(y)}),el('button',{type:'button',text:'›',onclick:function(){if(mode==='month')y++;else{m++;if(m>11){m=0;y++;}}draw();}})]);box.appendChild(nav);
+    if(mode==='month'){var g=el('div',{class:'iqp-cal',style:'grid-template-columns:repeat(3,1fr)'});MN.forEach(function(nm,i){var v=y+'-'+pad(i+1),b=el('button',{type:'button',class:'iqp-d'+(v===cur?' on':'')+(ok(v)?'':' dis'),style:'aspect-ratio:auto;padding:14px 4px',text:nm,onclick:function(){if(!ok(v))return;inp.value=v;fire(inp);sh.close();}});g.appendChild(b);});box.appendChild(g);}
+    else{var g2=el('div',{class:'iqp-cal'});wnames().forEach(function(w){g2.appendChild(el('div',{class:'w',text:w}));});
+      var first=new Date(y,m,1).getDay(),off=(first+1)%7,dim=new Date(y,m+1,0).getDate(),i,tdy=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+      for(i=0;i<off;i++)g2.appendChild(el('div',{class:'iqp-d o'}));
+      for(i=1;i<=dim;i++)(function(d){var v=y+'-'+pad(m+1)+'-'+pad(d);g2.appendChild(el('button',{type:'button',class:'iqp-d'+(v===cur?' on':'')+(v===tdy&&v!==cur?' t':'')+(ok(v)?'':' dis'),text:dgi(d),onclick:function(){if(!ok(v))return;inp.value=v;fire(inp);sh.close();}}));})(i);
+      box.appendChild(g2);
+      var ft=el('div',{class:'iqp-ft'},[el('button',{type:'button',class:'p',text:tx('Today','আজ'),onclick:function(){var v=tdy;if(!ok(v))return;inp.value=v;fire(inp);sh.close();}})]);
+      if(!inp.required)ft.appendChild(el('button',{type:'button',text:tx('Clear','মুছুন'),onclick:function(){inp.value='';fire(inp);sh.close();}}));box.appendChild(ft);}}
+  draw();sh=sheet(labelOf(inp)||(mode==='month'?tx('Choose month','মাস বাছুন'):tx('Choose date','তারিখ বাছুন')),box);}
+function hitSelect(e){var t=e.target;if(t&&t.closest){var s=t.closest('select:not([multiple]):not([size]),input[type=date],input[type=month]');if(s)return s;}
+  if(e.clientX==null||(e.clientX===0&&e.clientY===0))return null;var all=document.querySelectorAll('select:not([multiple]):not([size]),input[type=date],input[type=month]'),i;for(i=0;i<all.length;i++){var r=all[i].getBoundingClientRect();if(r.width&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){var z=document.elementFromPoint(e.clientX,e.clientY);if(!z||z===all[i]||all[i].contains(z)||z.contains(all[i])||!z.closest('button,a,label,input,select,textarea,[onclick]')||z===all[i].parentElement)return all[i];}}return null;}
+function open(s){if(s.tagName==='SELECT')openSelect(s);else openDate(s);}
+document.addEventListener('click',function(e){if(e.defaultPrevented&&e.__iqp)return;var s=hitSelect(e);if(!s||e.target.closest&&e.target.closest('.iqp-ov'))return;if(s.closest&&s.closest('.dm-shield'))return;e.preventDefault();e.stopPropagation();open(s);},true);
+document.addEventListener('keydown',function(e){var s=e.target;if(!s||!s.tagName)return;if((s.tagName==='SELECT'||(s.tagName==='INPUT'&&(s.type==='date'||s.type==='month')))&&(e.key==='Enter'||e.key===' '||(e.altKey&&e.key==='ArrowDown'))){e.preventDefault();open(s);}},true);
+window.IQ_PICK={select:openSelect,date:openDate};})();
+
+/* ===== Appearance: light / dark / auto theme and text size (phone + desktop) ===== */
+(function(){if(window.IQ_APPEAR)return;
+var lang=function(){try{return localStorage.getItem('iq.lang')==='bn'?'bn':'en';}catch(e){return 'en';}},tx=function(a,b){return lang()==='bn'?b:a;};
+function gs(k,d){try{return localStorage.getItem(k)||d;}catch(e){return d;}}function ss(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+var mq=null;try{mq=matchMedia('(prefers-color-scheme: dark)');}catch(e){}
+var SZ={s:.92,m:1,l:1.12,x:1.25};
+function apply(){var t=gs('iq.theme','auto'),z=gs('iq.size','m'),dark=t==='dark'||(t==='auto'&&mq&&mq.matches),h=document.documentElement;
+  if(dark)h.setAttribute('data-iqt','dark');else h.removeAttribute('data-iqt');
+  h.setAttribute('data-iqz',z);h.style.setProperty('--iqz',SZ[z]||1);
+  try{var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',dark?'#14121f':'#0DBE76');}catch(e){}}
+try{mq&&mq.addEventListener&&mq.addEventListener('change',apply);}catch(e){}
+function open(){if(document.querySelector('.iqa-ov'))return;var ov=document.createElement('div');ov.className='iqp-ov iqa-ov';var sh=document.createElement('div');sh.className='iqp-sh';ov.appendChild(sh);
+  function close(){ov.remove();}ov.addEventListener('mousedown',function(e){if(e.target===ov)close();});
+  function draw(){sh.innerHTML='';var h=document.createElement('div');h.className='iqp-h';var b=document.createElement('b');b.textContent=tx('Appearance','চেহারা');var x=document.createElement('button');x.type='button';x.className='iqp-x';x.textContent=tx('Close','বন্ধ');x.onclick=close;h.appendChild(b);h.appendChild(x);sh.appendChild(h);
+    function grp(title,key,def,opts){var g=document.createElement('div');g.className='iqp-g';g.textContent=title;sh.appendChild(g);var cur=gs(key,def);opts.forEach(function(o){var bt=document.createElement('button');bt.type='button';bt.className='iqp-opt'+(cur===o[0]?' on':'');bt.setAttribute('data-k',key+'='+o[0]);var sp=document.createElement('span');sp.textContent=o[1];bt.appendChild(sp);if(cur===o[0]){var i=document.createElement('i');i.textContent='✓';bt.appendChild(i);}bt.onclick=function(){ss(key,o[0]);apply();draw();};sh.appendChild(bt);});}
+    grp(tx('Theme','থিম'),'iq.theme','auto',[['auto',tx('Automatic (follow the phone or computer)','স্বয়ংক্রিয় (ফোন বা কম্পিউটারের সেটিং অনুযায়ী)')],['light',tx('Light','হালকা')],['dark',tx('Dark','ডার্ক')]]);
+    grp(tx('Text size','লেখার আকার'),'iq.size','m',[['s',tx('Small','ছোট')],['m',tx('Normal','সাধারণ')],['l',tx('Large','বড়')],['x',tx('Extra large','অতি বড়')]]);}
+  draw();document.body.appendChild(ov);}
+window.IQ_APPEAR={open:open,apply:apply};apply();})();
+
+/* ===== Long lists: show 40 rows first, "Show more" for the rest (keeps big schools fast) ===== */
+(function(){if(window.__iqlz)return;window.__iqlz=1;var N=40,MIN=60,ST=new WeakMap(),T=null;
+var lang=function(){try{return localStorage.getItem('iq.lang')==='bn'?'bn':'en';}catch(e){return 'en';}};
+function dg(n){n=String(n);return lang()==='bn'?n.replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'.charAt(+d);}):n;}
+function ok(c){return /(^|\s)(qt|pcr|al-row)(\s|$)/.test(c.className||'');}
+function scan(){T=null;var seen=[];document.querySelectorAll('div').forEach(function(e){if(e.children.length<MIN||e.closest('.qs-ov,.dm-root,.iqp-ov'))return;
+  var kids=[].filter.call(e.children,function(c){return c.getAttribute&&!c.hasAttribute('data-lzb');});if(kids.length<MIN)return;if(!ok(kids[0]))return;
+  if(kids.filter(ok).length<MIN)return;if(kids[0].querySelector('input,textarea,select'))return;seen.push(e);apply(e,kids);});}
+function apply(e,kids){kids=kids.filter(ok);var s=ST.get(e);if(!s||s.n!==kids.length){s={n:kids.length,shown:N};ST.set(e,s);}
+  var b=e.querySelector(':scope > [data-lzb]');
+  kids.forEach(function(c,i){var h=i>=s.shown;if(h!==(c.style.display==='none'))c.style.display=h?'none':'';});
+  if(s.shown>=kids.length){if(b)b.remove();return;}
+  if(!b){b=document.createElement('button');b.type='button';b.className='q-btn g';b.setAttribute('data-lzb','1');b.style.cssText='width:100%;margin:10px 0';b.onclick=function(){s=ST.get(e)||s;s.shown+=N;ST.set(e,s);apply(e,[].filter.call(e.children,function(c){return !c.hasAttribute('data-lzb');}));};e.appendChild(b);}
+  b.textContent=(lang()==='bn'?'আরও দেখান':'Show more')+' ('+dg(kids.length-s.shown)+')';}
+function sched(){if(T)return;T=setTimeout(scan,150);}
+try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t&&t.nodeType===1&&t.children&&t.children.length>=MIN-1){sched();return;}}}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+window.IQ_LAZY={scan:scan};})();
+
+/* ===== Offline bar: tells people when saved data is being shown ===== */
+(function(){if(window.__iqob)return;window.__iqob=1;var el=null;
+var lang=function(){try{return localStorage.getItem('iq.lang')==='bn'?'bn':'en';}catch(e){return 'en';}};
+function show(){if(el)return;el=document.createElement('div');el.id='iqOffBar';el.setAttribute('role','status');el.style.cssText='position:fixed;left:0;right:0;top:0;z-index:2147483000;background:#7A1F2B;color:#fff;font:600 13px/1.35 var(--f,system-ui);padding:7px 12px;text-align:center';el.textContent=lang()==='bn'?'ইন্টারনেট নেই — সংরক্ষিত তথ্য দেখানো হচ্ছে। নেট এলে পরিবর্তন নিজে থেকে জমা হবে।':'You are offline — showing saved data. Changes will sync when the internet is back.';document.body.appendChild(el);}
+function hide(){if(el){el.remove();el=null;}}
+function upd(){if(navigator.onLine===false)show();else hide();}
+window.addEventListener('offline',upd);window.addEventListener('online',function(){hide();});if(document.readyState!=='loading')upd();else document.addEventListener('DOMContentLoaded',upd);
+window.IQ_OFFLINE={show:show,hide:hide};})();
 window.IQPORTAL=window.IQPORTAL||{};})();
 function navAll(){var m=S.mode,H=S.head,N=['notices','notices',X('Notices & messages','নোটিশ ও বার্তা')];
   if(m==='student')return[{items:[['home','home',X('My home','আমার হোম')],['results','results',X('Results','ফলাফল')],['mymats','exams',X('Study materials from teachers','শিক্ষকদের স্টাডি ম্যাটেরিয়াল')],['mytch','teachers',X('Contact teachers','শিক্ষকের সাথে যোগাযোগ')],['myatt','students',X('My attendance','আমার হাজিরা')],['progress','results',X('My progress','আমার অগ্রগতি')],['myhw','exams',X('Homework','হোমওয়ার্ক')],['omrsol','results',X('Solution sheets','সমাধান শিট')],['myfees','fees',X('My fees','ফি / বকেয়া')],N,['join','join',X('Quizzes','কুইজ')],['tutorial','tutorial',tutLab()],['profile','profile',X('My profile','আমার প্রোফাইল')]]}];
   if(m==='teacher'){var a=[{items:[['exams','exams',X('Exams','পরীক্ষা')],['marks','marks',X('Marks entry','নম্বর এন্ট্রি')],['attend','students',X('Attendance','হাজিরা')],['homework','exams',X('Homework','হোমওয়ার্ক')],['results','results',X('Results','ফলাফল')],['studio','studio',X('Quiz Studio','কুইজ স্টুডিও')],['upmats','exams',X('Upload files for students','শিক্ষার্থীদের জন্য ফাইল আপলোড')],N,['tutorial','tutorial',tutLab()],['profile','profile',X('My profile','আমার প্রোফাইল')]]}];
     if(!H&&S.prof&&S.prof.instId)a[0].items.splice(4,0,['fees','fees',X('Fee collection','ফি আদায়')]);
-    if(H)a.push({h:X('My institution','আমার প্রতিষ্ঠান'),items:[['hdash','inst',X('Overview','ওভারভিউ')],['hstud','students',X('Students','শিক্ষার্থী')],['prea','approvals',X('Pre-approved emails','আগাম অনুমোদিত ইমেইল')],['promote','students',X('Year-end promotion','বছর শেষে উত্তীর্ণকরণ')],['trends','inst',X('Trends','ট্রেন্ড')],['hteach','teachers',X('Teachers','শিক্ষক')],['fees','fees',X('Fees','ফি')],['bday','notices',X('Birthdays','জন্মদিন')],['chat','chat',X('Chat','চ্যাট')],['chlog','approvals',X('Change history','পরিবর্তন ইতিহাস')],['isetup','inst',X('Institution setup','প্রতিষ্ঠান সেটআপ')]]});if(H){var gi=[];if(can('settings'))gi.push(['settings','settings',X('Marking settings','মার্কিং সেটিংস')]);if(can('msettings'))gi.push(['msettings','settings',X('Master settings','মাস্টার সেটিংস')]);gi.push(['auditlog','approvals',X('Audit log','অডিট লগ')]);if(gi.length)a[a.length-1].items=a[a.length-1].items.concat(gi);}return a;}
-  return[{items:[['adash','home',X('Dashboard','ড্যাশবোর্ড')]]},{h:X('People','মানুষ'),items:[['approvals','approvals',X('Approvals','অনুমোদন')],['prea','approvals',X('Pre-approved emails','আগাম অনুমোদিত ইমেইল')],['promote','students',X('Year-end promotion','বছর শেষে উত্তীর্ণকরণ')],['students','students',X('Students','শিক্ষার্থী')],['teachers','teachers',X('Teachers','শিক্ষক')]]},
+    if(H)a.push({h:X('My institution','আমার প্রতিষ্ঠান'),items:[['hdash','inst',X('Overview','ওভারভিউ')],['hstud','students',X('Students','শিক্ষার্থী')],['prea','approvals',X('Pre-approved emails','আগাম অনুমোদিত ইমেইল')],['promote','students',X('Year-end promotion','বছর শেষে উত্তীর্ণকরণ')],['risk','risk',X('Students at risk','ঝুঁকিতে থাকা ছাত্র')],['trends','inst',X('Trends','ট্রেন্ড')],['hteach','teachers',X('Teachers','শিক্ষক')],['fees','fees',X('Fees','ফি')],['bday','notices',X('Birthdays','জন্মদিন')],['chat','chat',X('Chat','চ্যাট')],['chlog','approvals',X('Change history','পরিবর্তন ইতিহাস')],['isetup','inst',X('Institution setup','প্রতিষ্ঠান সেটআপ')]]});if(H){var gi=[];if(can('settings'))gi.push(['settings','settings',X('Marking settings','মার্কিং সেটিংস')]);if(can('msettings'))gi.push(['msettings','settings',X('Master settings','মাস্টার সেটিংস')]);gi.push(['auditlog','approvals',X('Audit log','অডিট লগ')]);if(gi.length)a[a.length-1].items=a[a.length-1].items.concat(gi);}return a;}
+  return[{items:[['adash','home',X('Dashboard','ড্যাশবোর্ড')]]},{h:X('People','মানুষ'),items:[['approvals','approvals',X('Approvals','অনুমোদন')],['prea','approvals',X('Pre-approved emails','আগাম অনুমোদিত ইমেইল')],['promote','students',X('Year-end promotion','বছর শেষে উত্তীর্ণকরণ')],['students','students',X('Students','শিক্ষার্থী')],['risk','risk',X('Students at risk','ঝুঁকিতে থাকা ছাত্র')],['teachers','teachers',X('Teachers','শিক্ষক')]]},
     {h:X('Institutions','প্রতিষ্ঠান'),items:[['insts','inst',X('Institutions & heads','প্রতিষ্ঠান ও প্রধান')],['fees','fees',X('Fees','ফি')],['trends','inst',X('Trends','ট্রেন্ড')]]},
     {h:X('Academics','একাডেমিক'),items:[['exams','exams',X('Exams','পরীক্ষা')],['marks','marks',X('Marks entry','নম্বর এন্ট্রি')],['attend','students',X('Attendance','হাজিরা')],['homework','exams',X('Homework','হোমওয়ার্ক')],['results','results',X('Results','ফলাফল')],['studio','studio',X('Quiz Studio','কুইজ স্টুডিও')],['upmats','exams',X('Upload files for students','শিক্ষার্থীদের জন্য ফাইল আপলোড')]]},
     {h:X('More','আরও'),items:[N,['tutorial','tutorial',tutLab()],['bday','notices',X('Birthdays','জন্মদিন')],['chat','chat',X('Chat','চ্যাট')],['chlog','approvals',X('Change history','পরিবর্তন ইতিহাস')],['viewas','viewas',X('View as teacher / student','শিক্ষক / শিক্ষার্থী হিসেবে দেখুন')],['settings','settings',X('Settings','সেটিংস')],['msettings','settings',X('Master settings','মাস্টার সেটিংস')],['auditlog','approvals',X('Audit log','অডিট লগ')],['errlog','update',X('Error log','ত্রুটির লগ')]]}];}
@@ -4885,7 +5546,7 @@ function pushReady(){return !!(C.vapidKey&&'Notification' in window&&'serviceWor
 function pushOn(){if(!pushReady()){toast('Alerts need the website or installed web app and a vapidKey in config.js');return;}
   Notification.requestPermission().then(function(p){if(p!=='granted'){toast('Notifications are blocked in browser settings');return;}pushTok();});}
 function pushTok(){if(!pushReady()||!S.u||Notification.permission!=='granted')return;
-  Promise.all([import(BASE+'firebase-messaging.js'),navigator.serviceWorker.register('firebase-messaging-sw.js')]).then(function(a){var f=S.f,m=a[0].getMessaging(f.db.app);return a[0].getToken(m,{vapidKey:C.vapidKey,serviceWorkerRegistration:a[1]}).then(function(t){if(!t)return;try{localStorage.setItem('iq.tok',t);}catch(e){}return f.fs.setDoc(f.fs.doc(f.db,'push_tokens',S.u.uid),{token:t,role:S.admin?'admin':S.mode,cls:(S.prof&&S.prof.cls)||'',at:Date.now()});}).then(function(){lsS('iq.pushDone','1');toast('Alerts are on');drawSide();});}).catch(function(){});}
+  Promise.all([import(BASE+'firebase-messaging.js'),navigator.serviceWorker.register('sw.js')]).then(function(a){var f=S.f,m=a[0].getMessaging(f.db.app);return a[0].getToken(m,{vapidKey:C.vapidKey,serviceWorkerRegistration:a[1]}).then(function(t){if(!t)return;try{localStorage.setItem('iq.tok',t);}catch(e){}return f.fs.setDoc(f.fs.doc(f.db,'push_tokens',S.u.uid),{token:t,role:S.admin?'admin':S.mode,cls:(S.prof&&S.prof.cls)||'',instId:(S.prof&&(S.prof.instId||S.prof.headOf))||'',lang:LANG,at:Date.now()});}).then(function(){lsS('iq.pushDone','1');toast('Alerts are on');drawSide();});}).catch(function(){});}
 function pushState(){return pushReady()&&Notification.permission==='granted';}
 /* keeps asking: install the shortcut app, then allow notifications */
 var DIP=null,NAGO=null,NAGW=0,TOKD=false;
@@ -4912,13 +5573,13 @@ function nagShow(push){var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),den
     ontouchstart:function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;},ontouchend:function(e){var t=e.changedTouches[0];if(Math.abs(t.clientX-x0)>50||t.clientY-y0>40)later();},
     style:'position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#052e22,#0b6b4e);color:#fff;border-radius:18px;padding:12px 40px 12px 14px;box-shadow:0 16px 40px -12px #000b;max-width:520px;margin:0 auto;cursor:pointer;animation:iqin .35s both'},
     E('span',{style:'width:42px;height:42px;border-radius:14px;background:#ffffff26;display:grid;place-items:center;flex:none;font-size:22px'},push?'\uD83D\uDD14':'\uD83D\uDCF2'),
-    E('div',{style:'min-width:0;flex:1'},E('div',{style:'font:700 14.5px/1.3 system-ui'},tx[0]),E('div',{style:'font:500 12.5px/1.4 system-ui;opacity:.88;margin-top:2px'},tx[1]),E('button',{onclick:later,style:'margin-top:8px;border:1px solid #ffffff55;background:transparent;color:#fff;border-radius:99px;padding:5px 14px;font:600 12.5px system-ui;cursor:pointer'},X('Later','পরে'))),
+    E('div',{style:'min-width:0;flex:1'},E('div',{style:'font:700 14.5px/1.3 system-ui'},tx[0]),E('div',{style:'font:500 12.5px/1.4 system-ui;opacity:.88;margin-top:2px'},tx[1]),E('button',{onclick:later,style:'margin-top:8px;border:1px solid #ffffff55;background:transparent;color:#fff;border-radius:99px;padding:5px 14px;font:600 12.5px var(--f,Hind Siliguri,system-ui);cursor:pointer'},X('Later','পরে'))),
     E('button',{'aria-label':'Close',onclick:later,style:'position:absolute;top:6px;right:8px;width:28px;height:28px;border:0;border-radius:50%;background:#ffffff26;color:#fff;font:700 17px/1 system-ui;cursor:pointer'},'\u00D7'));
   NAGO=b;document.body.appendChild(b);}
 setInterval(function(){if(!S.u)return;if(!TOKD&&pushState()){TOKD=true;pushTok();}if(NAGO&&NAGP&&pushState())nagKill();},15000);
 try{navigator.permissions.query({name:'notifications'}).then(function(p){p.onchange=function(){if(pushState()&&!TOKD){TOKD=true;pushTok();}if(NAGO&&NAGP)nagKill();};});}catch(e){}
 /* styles: smoother, premium, ghost letters like IQRA Vocab */
-var iqStyle=E0('style',null,'.pt-nav,.q-btn,.qtool,.qt{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background .2s,opacity .2s}.pt-nav:hover{transform:translateX(2px)}.q-btn:active,.qtool:active,.pt-nav:active{transform:scale(.97)}#root>*,.pt-main>*{animation:iqin .32s cubic-bezier(.2,.8,.2,1) both}@keyframes iqin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.qt::after{opacity:.16!important}.pt-role{position:relative;overflow:hidden;isolation:isolate}.pt-role::after{content:"إقرأ";position:absolute;z-index:-1;right:-4px;top:-6px;font:700 84px/1.2 "Noorehira","Scheherazade New","Amiri",serif;color:hsl(160 78% 56%);opacity:.16;direction:rtl;pointer-events:none}.pt-brand{position:relative;overflow:hidden;isolation:isolate}.pt-brand::after{content:"إقرأ";position:absolute;z-index:-1;right:-2px;top:-8px;font:700 70px/1.2 "Noorehira","Scheherazade New","Amiri",serif;color:hsl(160 78% 56%);opacity:.16;direction:rtl}.pt-hi{margin:2px 14px 8px;font:700 14px system-ui;color:#065339}.iqx-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(10,18,40,.5);backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px;animation:iqin .2s both}.iqx-box{background:#fff;color:#111A36;border-radius:22px;padding:20px;max-width:360px;width:100%;box-shadow:0 30px 60px -20px #000a}.iqx-box p{margin:0 0 14px;font:600 15px/1.45 system-ui}.iqx-row{display:flex;gap:8px;justify-content:flex-end}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}');
+var iqStyle=E0('style',null,'.pt-nav,.q-btn,.qtool,.qt{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background .2s,opacity .2s}.pt-nav:hover{transform:translateX(2px)}.q-btn:active,.qtool:active,.pt-nav:active{transform:scale(.97)}#root>*,.pt-main>*{animation:iqin .32s cubic-bezier(.2,.8,.2,1) both}@keyframes iqin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.qt::after{opacity:.16!important}.pt-role{position:relative;overflow:hidden;isolation:isolate}.pt-role::after{content:"إقرأ";position:absolute;z-index:-1;right:-4px;top:-6px;font:700 84px/1.2 "Noorehira","Scheherazade New","Amiri",serif;color:hsl(160 78% 56%);opacity:.16;direction:rtl;pointer-events:none}.pt-brand{position:relative;overflow:hidden;isolation:isolate}.pt-brand::after{content:"إقرأ";position:absolute;z-index:-1;right:-2px;top:-8px;font:700 70px/1.2 "Noorehira","Scheherazade New","Amiri",serif;color:hsl(160 78% 56%);opacity:.16;direction:rtl}.pt-hi{margin:2px 14px 8px;font:700 14px var(--f,Hind Siliguri,system-ui);color:#065339}.iqx-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(10,18,40,.5);backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px;animation:iqin .2s both}.iqx-box{background:#fff;color:#111A36;border-radius:22px;padding:20px;max-width:360px;width:100%;box-shadow:0 30px 60px -20px #000a}.iqx-box p{margin:0 0 14px;font:600 15px/1.45 system-ui}.iqx-row{display:flex;gap:8px;justify-content:flex-end}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}');
 document.head.appendChild(iqStyle);
 document.head.appendChild(E0('style',{id:'iq-fit'},'.q-in,.q-btn,.qt,select,textarea,input{box-sizing:border-box;max-width:100%}.qt{min-width:0;max-width:100%;overflow-wrap:anywhere}.qrow,.qrow2{flex-wrap:wrap!important}.qrow>*,.qrow2>*,.qgrid>*{min-width:0}.qrow>.q-in{min-width:0!important}.qrow>.q-btn,.qrow2>.q-btn{flex:0 1 auto;max-width:100%;white-space:normal}.qrow .q-in[type=number]{flex:0 1 92px}.qchips{display:flex;flex-wrap:wrap;gap:6px}.qchips>*{max-width:100%}.qm,.pt-lab,.qt b{overflow-wrap:anywhere}.pt-main,.pt-main>*{min-width:0;max-width:100%}#pt-rcpt .qt{width:100%}input[type=month],input[type=date]{min-width:140px}.qrow>input[type=month],.qrow>input[type=date]{min-width:150px!important;flex:1 1 150px!important}'));
 document.head.appendChild(E0('style',{id:'iq-v9css'},'.rq{color:#d92d4b;font-weight:800;margin-left:4px}\n.frm-note{padding:10px 12px;border-radius:14px;background:#fff7e6;border:1px solid #f3d9a4;color:#6b4a00;font:500 12.5px/1.55 system-ui;margin:0 0 4px}\n.frm-note .rq{margin:0}\n.frm-h{display:flex;align-items:center;gap:8px;margin:20px 0 4px;padding-bottom:6px;border-bottom:1.5px solid rgba(6,83,57,.16);font:700 13px var(--fd);letter-spacing:.04em;color:#065339}\n.frm-h::before{content:"";width:5px;height:16px;border-radius:3px;background:linear-gradient(#22D08A,#0DBE76)}\n.pt-lab{font:700 12.5px var(--f);margin:12px 0 4px}\ninput.q-in,select.q-in,textarea.q-in{border-radius:14px;border:1.5px solid #d3dae9;background:#fff;padding:11px 13px;font-size:15px;transition:border-color .15s,box-shadow .15s}\ninput.q-in:focus,select.q-in:focus,textarea.q-in:focus{outline:none;border-color:#18b57a;box-shadow:0 0 0 4px rgba(24,181,122,.18)}\n.q-btn.big{border-radius:16px;padding:14px;font-size:15px;letter-spacing:.2px}\n.pt-top{box-shadow:0 8px 22px -18px rgba(10,20,50,.6)}\n.pt-side{box-shadow:14px 0 44px -26px rgba(10,20,50,.45)}\n.pt-nav{border-radius:14px;padding:11px 12px}\n.pt-nav.on{box-shadow:inset 0 0 0 1px rgba(13,190,118,.25)}\n.qhead h2{letter-spacing:-.01em}\n.qpill{border-radius:99px}\n.hm-hero{box-shadow:0 18px 36px -22px rgba(10,60,50,.6)}\n.qstat{gap:8px}\n.qstat>div{border-radius:16px;box-shadow:0 8px 20px -16px rgba(10,20,50,.45)}\n.pt-in{padding-bottom:110px}\n'));
@@ -5565,18 +6226,18 @@ body .qv .mk-dc{flex:1;min-width:0;font:700 13px var(--f);color:var(--ink)}
 body .qv .mk-dock .q-btn{margin:0;min-height:44px;padding:0 16px;border-radius:13px;white-space:nowrap}
 /* OMR answer sheet */
 .mk-hist{max-width:560px!important;width:calc(100vw - 24px);max-height:90vh;overflow:auto;box-sizing:border-box;text-align:left}
-.mk-hs{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0;padding:10px 12px;border-radius:12px;background:#F4F0E8;font:600 13px system-ui}
+.mk-hs{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0;padding:10px 12px;border-radius:12px;background:#F4F0E8;font:600 13px var(--f,Hind Siliguri,system-ui)}
 .mk-hs b{font-size:18px}
 .mk-q{border:1px solid #E8E2D4;border-radius:12px;padding:8px 10px;margin:8px 0}
 .mk-q.right{border-color:#BFE3CF;background:#F3FBF6}.mk-q.wrong{border-color:#F0C6CE;background:#FFF6F7}.mk-q.skip{background:#FAF8F3}
 .mk-qt{display:flex;gap:6px;font:600 13px/1.4 system-ui}.mk-qt span{flex:1}.mk-qt small{font-weight:700;color:#555}
 .mk-ho{display:grid;gap:4px;margin-top:6px}
-.mk-op{display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:8px;font:500 12.5px system-ui;border:1px solid transparent}
-.mk-op i{flex:none;width:20px;height:20px;border-radius:50%;background:#EEE9DD;display:grid;place-items:center;font:700 11px system-ui;font-style:normal}
+.mk-op{display:flex;gap:8px;align-items:center;padding:5px 8px;border-radius:8px;font:500 12.5px var(--f,Hind Siliguri,system-ui);border:1px solid transparent}
+.mk-op i{flex:none;width:20px;height:20px;border-radius:50%;background:#EEE9DD;display:grid;place-items:center;font:700 11px var(--f,Hind Siliguri,system-ui);font-style:normal}
 .mk-op span{flex:1}.mk-op em{font-style:normal;font-weight:800}
 .mk-op.ok{background:#E8F5EE;border-color:#BFE3CF;color:#0F6B45}.mk-op.bad{background:#FDECEF;border-color:#F0C6CE;color:#B4233A}
 .mk-op.pick i{background:#1B1F3B;color:#fff}
-.mk-ex{margin-top:6px;font:400 12px system-ui;color:#555}
+.mk-ex{margin-top:6px;font:400 12px var(--f,Hind Siliguri,system-ui);color:#555}
 /* settings */
 body .qv .st-sec{margin:10px 0}
 body .qv .st-sh{display:flex;gap:10px;align-items:center;margin-bottom:10px}
@@ -6069,9 +6730,9 @@ div[class*=toast]{background:#0F3F4D;color:#F4F7F2;box-shadow:0 14px 30px -12px 
 .iqd-row button.p{background:linear-gradient(145deg,hsl(236 80% 62%),hsl(264 72% 40%));color:#fff;border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 16px -8px hsl(236 70% 32%)}
 </style>
 <script>/* ===== guided tours: spotlight on the real screen, step by step (works on phone and desktop) ===== */
-(function(){if(document.getElementById('tt-css'))return;var s=document.createElement('style');s.id='tt-css';s.textContent='.tt-root{position:fixed;inset:0;z-index:2147482000;pointer-events:none}.tt-b{position:fixed;background:rgba(14,18,40,.72);pointer-events:auto;transition:all .32s cubic-bezier(.4,0,.2,1)}.tt-shield{position:fixed;pointer-events:auto;transition:all .32s cubic-bezier(.4,0,.2,1)}.tt-ring{position:fixed;border-radius:14px;border:2px solid #A99BFF;box-shadow:0 0 0 4px rgba(122,77,224,.35);transition:all .32s cubic-bezier(.4,0,.2,1);animation:ttp 1.6s ease-in-out infinite;pointer-events:none}@keyframes ttp{50%{box-shadow:0 0 0 9px rgba(122,77,224,.12)}}.tt-tip{box-sizing:border-box;position:fixed;width:min(340px,calc(100vw - 24px));background:#fff;color:#16203A;border-radius:18px;box-shadow:0 18px 50px rgba(8,10,30,.45);padding:16px 16px 14px;pointer-events:auto;transition:top .32s cubic-bezier(.4,0,.2,1),left .32s cubic-bezier(.4,0,.2,1),opacity .2s;font-family:system-ui,sans-serif}.tt-tip .tt-top{display:flex;justify-content:space-between;align-items:center;font:700 11.5px system-ui;color:#5B3DF5;letter-spacing:.4px;text-transform:uppercase}.tt-tip .tt-x{border:0;background:none;font-size:18px;color:#8A93A8;cursor:pointer;line-height:1}.tt-tip h4{margin:6px 0 4px;font:800 18px/1.25 system-ui;color:#0B2A4A}.tt-tip p{margin:0 0 12px;font:500 14px/1.5 system-ui;color:#3A4660}.tt-bar{height:4px;border-radius:9px;background:#E7E9F5;overflow:hidden;margin:2px 0 8px}.tt-bar i{display:block;height:100%;background:linear-gradient(90deg,#4B3FD1,#7A4DE0);transition:width .3s}.tt-act{display:flex;gap:8px;align-items:center}.tt-act button{border:0;border-radius:11px;padding:9px 16px;font:700 14px system-ui;cursor:pointer}.tt-nx{background:linear-gradient(135deg,#4B3FD1,#7A4DE0);color:#fff;margin-left:auto}.tt-bk{background:#EEF0FA;color:#2F2790}.tt-skip{background:none!important;color:#7A859C!important;padding:9px 4px!important;font-weight:600!important}.tt-hint{font:700 12.5px system-ui;color:#B26B00;background:#FFF3DC;border-radius:9px;padding:6px 10px;margin:0 0 10px}.tt-arrow{position:absolute;width:14px;height:14px;background:#fff;transform:rotate(45deg)}.tt-wel{position:fixed;inset:0;z-index:2147481500;background:rgba(14,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}.tt-wc{width:min(420px,100%);background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 24px 70px rgba(8,10,30,.5);animation:ttin .45s cubic-bezier(.2,.9,.3,1.2)}@keyframes ttin{from{transform:translateY(24px) scale(.96);opacity:0}}.tt-wh{background:linear-gradient(135deg,#3B2FB8,#7A4DE0 60%,#B06BE8);color:#fff;padding:26px 22px 22px;text-align:center}.tt-wh .em{font-size:46px;line-height:1}.tt-wh h3{margin:10px 0 4px;font:800 22px/1.2 system-ui}.tt-wh small{opacity:.92;font:500 14px system-ui}.tt-wb{padding:16px 20px 20px}.tt-wb li{list-style:none;display:flex;gap:10px;align-items:flex-start;margin:8px 0;font:500 14px/1.45 system-ui;color:#33405A}.tt-wb li b{font-size:18px}.tt-wb ul{padding:0;margin:0 0 6px}.tt-wb button{width:100%;border:0;border-radius:13px;padding:13px;font:700 15px system-ui;cursor:pointer;margin-top:8px}.tt-wb .p{background:linear-gradient(135deg,#4B3FD1,#7A4DE0);color:#fff}.tt-wb .s{background:#EEF0FA;color:#2F2790}.tt-wb .n{background:none;color:#7A859C;font-weight:600;margin-top:0}#tt-fab{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:900;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,#4B3FD1,#7A4DE0);color:#fff;font:800 21px system-ui;box-shadow:0 8px 22px rgba(75,63,209,.45);cursor:pointer}#tt-fab.up{bottom:calc(92px + env(safe-area-inset-bottom,0px))}.tt-menu{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:901;width:min(280px,calc(100vw - 28px));background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(8,10,30,.35);padding:8px;font-family:system-ui,sans-serif}.tt-menu button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:11px 10px;border-radius:11px;font:600 14px system-ui;color:#16203A;cursor:pointer}.tt-menu button:hover{background:#F1EFFF}.tt-menu small{display:block;font:500 12px system-ui;color:#7A859C}.tt-ring2{display:block;margin:0 auto}@media(prefers-reduced-motion:reduce){.tt-b,.tt-ring,.tt-tip,.tt-shield{transition:none}.tt-ring,.tt-wc{animation:none}}';document.head.appendChild(s);})();
+(function(){if(document.getElementById('tt-css'))return;var s=document.createElement('style');s.id='tt-css';s.textContent='.tt-root{position:fixed;inset:0;z-index:2147482000;pointer-events:none}.tt-b{position:fixed;background:rgba(14,18,40,.72);pointer-events:auto;transition:all .32s cubic-bezier(.4,0,.2,1)}.tt-shield{position:fixed;pointer-events:auto;transition:all .32s cubic-bezier(.4,0,.2,1)}.tt-ring{position:fixed;border-radius:14px;border:2px solid #A99BFF;box-shadow:0 0 0 4px rgba(122,77,224,.35);transition:all .32s cubic-bezier(.4,0,.2,1);animation:ttp 1.6s ease-in-out infinite;pointer-events:none}@keyframes ttp{50%{box-shadow:0 0 0 9px rgba(122,77,224,.12)}}.tt-tip{box-sizing:border-box;position:fixed;width:min(340px,calc(100vw - 24px));background:#fff;color:#16203A;border-radius:18px;box-shadow:0 18px 50px rgba(8,10,30,.45);padding:16px 16px 14px;pointer-events:auto;transition:top .32s cubic-bezier(.4,0,.2,1),left .32s cubic-bezier(.4,0,.2,1),opacity .2s;font-family:system-ui,sans-serif}.tt-tip .tt-top{display:flex;justify-content:space-between;align-items:center;font:700 11.5px var(--f,Hind Siliguri,system-ui);color:#5B3DF5;letter-spacing:.4px;text-transform:uppercase}.tt-tip .tt-x{border:0;background:none;font-size:18px;color:#8A93A8;cursor:pointer;line-height:1}.tt-tip h4{margin:6px 0 4px;font:800 18px/1.25 system-ui;color:#0B2A4A}.tt-tip p{margin:0 0 12px;font:500 14px/1.5 system-ui;color:#3A4660}.tt-bar{height:4px;border-radius:9px;background:#E7E9F5;overflow:hidden;margin:2px 0 8px}.tt-bar i{display:block;height:100%;background:linear-gradient(90deg,#4B3FD1,#7A4DE0);transition:width .3s}.tt-act{display:flex;gap:8px;align-items:center}.tt-act button{border:0;border-radius:11px;padding:9px 16px;font:700 14px var(--f,Hind Siliguri,system-ui);cursor:pointer}.tt-nx{background:linear-gradient(135deg,#4B3FD1,#7A4DE0);color:#fff;margin-left:auto}.tt-bk{background:#EEF0FA;color:#2F2790}.tt-skip{background:none!important;color:#7A859C!important;padding:9px 4px!important;font-weight:600!important}.tt-hint{font:700 12.5px var(--f,Hind Siliguri,system-ui);color:#B26B00;background:#FFF3DC;border-radius:9px;padding:6px 10px;margin:0 0 10px}.tt-arrow{position:absolute;width:14px;height:14px;background:#fff;transform:rotate(45deg)}.tt-wel{position:fixed;inset:0;z-index:2147481500;background:rgba(14,18,40,.78);display:flex;align-items:center;justify-content:center;padding:16px}.tt-wc{width:min(420px,100%);background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 24px 70px rgba(8,10,30,.5);animation:ttin .45s cubic-bezier(.2,.9,.3,1.2)}@keyframes ttin{from{transform:translateY(24px) scale(.96);opacity:0}}.tt-wh{background:linear-gradient(135deg,#3B2FB8,#7A4DE0 60%,#B06BE8);color:#fff;padding:26px 22px 22px;text-align:center}.tt-wh .em{font-size:46px;line-height:1}.tt-wh h3{margin:10px 0 4px;font:800 22px/1.2 system-ui}.tt-wh small{opacity:.92;font:500 14px var(--f,Hind Siliguri,system-ui)}.tt-wb{padding:16px 20px 20px}.tt-wb li{list-style:none;display:flex;gap:10px;align-items:flex-start;margin:8px 0;font:500 14px/1.45 system-ui;color:#33405A}.tt-wb li b{font-size:18px}.tt-wb ul{padding:0;margin:0 0 6px}.tt-wb button{width:100%;border:0;border-radius:13px;padding:13px;font:700 15px var(--f,Hind Siliguri,system-ui);cursor:pointer;margin-top:8px}.tt-wb .p{background:linear-gradient(135deg,#4B3FD1,#7A4DE0);color:#fff}.tt-wb .s{background:#EEF0FA;color:#2F2790}.tt-wb .n{background:none;color:#7A859C;font-weight:600;margin-top:0}#tt-fab{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:900;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,#4B3FD1,#7A4DE0);color:#fff;font:800 21px var(--f,Hind Siliguri,system-ui);box-shadow:0 8px 22px rgba(75,63,209,.45);cursor:pointer}#tt-fab.up{bottom:calc(92px + env(safe-area-inset-bottom,0px))}.tt-menu{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:901;width:min(280px,calc(100vw - 28px));background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(8,10,30,.35);padding:8px;font-family:system-ui,sans-serif}.tt-menu button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:11px 10px;border-radius:11px;font:600 14px var(--f,Hind Siliguri,system-ui);color:#16203A;cursor:pointer}.tt-menu button:hover{background:#F1EFFF}.tt-menu small{display:block;font:500 12px var(--f,Hind Siliguri,system-ui);color:#7A859C}.tt-ring2{display:block;margin:0 auto}@media(prefers-reduced-motion:reduce){.tt-b,.tt-ring,.tt-tip,.tt-shield{transition:none}.tt-ring,.tt-wc{animation:none}}';document.head.appendChild(s);})();
 </script>
-<script>(function(){var s=document.createElement('style');s.textContent='.tt-hero{background:linear-gradient(135deg,#3B2FB8,#7A4DE0 60%,#B06BE8);color:#fff;border-radius:20px;padding:16px;margin:10px 0;box-shadow:0 12px 30px -12px rgba(75,63,209,.6)}.tt-hr{display:flex;gap:14px;align-items:center}.tt-hb{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tt-hb button{border:0;border-radius:11px;padding:9px 14px;font:700 13px system-ui;background:rgba(255,255,255,.95);color:#2F2790;cursor:pointer}';document.head.appendChild(s);})();</script>
+<script>(function(){var s=document.createElement('style');s.textContent='.tt-hero{background:linear-gradient(135deg,#3B2FB8,#7A4DE0 60%,#B06BE8);color:#fff;border-radius:20px;padding:16px;margin:10px 0;box-shadow:0 12px 30px -12px rgba(75,63,209,.6)}.tt-hr{display:flex;gap:14px;align-items:center}.tt-hb{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tt-hb button{border:0;border-radius:11px;padding:9px 14px;font:700 13px var(--f,Hind Siliguri,system-ui);background:rgba(255,255,255,.95);color:#2F2790;cursor:pointer}';document.head.appendChild(s);})();</script>
 <script>/* ===== premium icon layer: every pictograph/emoji the app shows is drawn as a crisp stroke SVG (same family as the sidebar icons) ===== */
 (function(){try{if(localStorage.getItem('iq_noicon'))return;}catch(e){}if(window.__iconify)return;window.__iconify=1;
 var P={
