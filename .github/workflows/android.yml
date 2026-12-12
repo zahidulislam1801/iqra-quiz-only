@@ -10,6 +10,12 @@ on:
       - 'firestore.rules'
       - '.github/workflows/windows.yml'
       - '.github/workflows/make-keystore.yml'
+      - '.github/workflows/push*.yml'
+      - '.github/workflows/backup.yml'
+      - '.github/workflows/cleanup.yml'
+      - 'scripts/**'
+      - 'sw.js'
+      - 'firebase-messaging-sw.js'
 
 permissions:
   contents: write
@@ -42,11 +48,21 @@ jobs:
           cp apple-touch-icon.png icon-192.png icon-512.png icon-maskable-512.png www/
 
       - name: Install and create Android project
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: |
           npm install
           V=$(node -p "require('@capacitor/core/package.json').version.split('.')[0]")
           npm install @capacitor/app@$V @capacitor/browser@$V @capacitor/filesystem@$V @capacitor/share@$V
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            echo "Native Google sign-in: ON (phone account list, no browser)"
+            npm install @capacitor-firebase/authentication@$V firebase@10
+            node -e "const f='capacitor.config.json',c=require('./'+f);c.plugins=Object.assign({},c.plugins,{FirebaseAuthentication:{skipNativeAuth:true,providers:['google.com']}});require('fs').writeFileSync(f,JSON.stringify(c,null,2))"
+          else
+            echo "::notice::Native Google sign-in is OFF (no GOOGLE_SERVICES_JSON secret). Sign-in opens the browser. See ANDROID_SIGNIN.md."
+          fi
           npx cap add android
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json; fi
           npx cap sync android
 
       - name: Apply name and logo
@@ -121,6 +137,15 @@ jobs:
               }
           }
           GRADLE
+
+      - name: Show the signing fingerprints (needed once for Google sign-in)
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          if [ -f android/app/quiz.keystore ]; then
+            { echo '### Signing fingerprints (add the SHA-1 in Firebase, Project settings, Your apps, Android)'; echo '```'; keytool -list -v -keystore android/app/quiz.keystore -alias "$KEY_ALIAS" -storepass "$KEYSTORE_PASSWORD" 2>/dev/null | grep -E 'SHA1|SHA256' ; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
+          fi
 
       - name: Build APK
         env:
