@@ -1,6 +1,6 @@
 name: push-inbox
 on:
-  schedule: [{cron: '*/10 * * * *'}]
+  schedule: [{cron: '*/20 0-15 * * *'}]
   workflow_dispatch:
 concurrency: push-inbox
 jobs:
