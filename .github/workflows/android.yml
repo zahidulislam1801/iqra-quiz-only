@@ -154,7 +154,20 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          set +e
+          ./gradlew assembleDebug --console=plain 2>&1 | tee ../gradle.log
+          rc=${PIPESTATUS[0]}
+          if [ $rc -ne 0 ]; then
+            echo "First try failed, trying once more (downloads sometimes fail)."
+            ./gradlew assembleDebug --stacktrace --console=plain 2>&1 | tee ../gradle.log
+            rc=${PIPESTATUS[0]}
+          fi
+          if [ $rc -ne 0 ]; then
+            why=$(grep -A10 -m1 "What went wrong" ../gradle.log | tr '\n' ' ' | cut -c1-900)
+            echo "::error title=APK build failed - reason::$why"
+            { echo '### APK build failed - reason'; echo '```'; grep -A12 -m1 "What went wrong" ../gradle.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit $rc
 
       - name: Name the APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk Quiz-Studio.apk
